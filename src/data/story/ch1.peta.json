@@ -1,0 +1,329 @@
+[
+ {
+  "id": "p1_card",
+  "text": "Čtvrtek, 21:47",
+  "type": "chapter",
+  "chapter": 1,
+  "bg": "phone",
+  "clock": "21:47"
+ },
+ {
+  "id": "p1_a",
+  "text": "Telefon leží na stole už dvacet minut. Dívám se na něj, jako by se mohl každou chvíli rozbalit a něco mi říct.",
+  "type": "phone",
+  "speaker": "peta",
+  "mood": "nervous"
+ },
+ {
+  "id": "p1_b",
+  "text": "V kontaktech svítí „Mája (svíčková)“. Takhle jsem si ji uložil u Kuby v kuchyni – ten večer, kdy jsme se čtyřicet minut hádali, kolik knedlíků patří k jedné omáčce.",
+  "type": "phone",
+  "speaker": "peta"
+ },
+ {
+  "id": "p1_c",
+  "text": "Od té doby uplynuly tři týdny, čtrnáct rozepsaných zpráv a jedna smazaná aplikace na seznamování. Dneska to musí ven. Ještě než mi dojde odvaha.",
+  "type": "phone",
+  "speaker": "peta",
+  "effects": {
+   "reveal": "app_deleted"
+  }
+ },
+ {
+  "id": "p1_open",
+  "text": "První věta. Má rozhodnout o všem a zároveň nesmí vypadat, že o něčem rozhoduje.",
+  "type": "phone",
+  "speaker": "peta",
+  "choices": [
+   {
+    "id": "o_safe",
+    "label": "„Ahoj Májo, tady Péťa od Kuby. Doufám, že se pamatuješ.“",
+    "next": "p1_reply",
+    "tag": "safe",
+    "xp": 5,
+    "chemistry": 2,
+    "thread": [
+     {
+      "from": "me",
+      "text": "Ahoj Májo, tady Péťa od Kuby. Doufám, že se pamatuješ. 🙂"
+     }
+    ]
+   },
+   {
+    "id": "o_funny",
+    "label": "„Dlužím ti knedlík. Spor o svíčkovou není dořešený.“",
+    "next": "p1_reply",
+    "tag": "funny",
+    "xp": 10,
+    "chemistry": 5,
+    "flags": [
+     "callback_knedlik"
+    ],
+    "thread": [
+     {
+      "from": "me",
+      "text": "Ahoj Májo, tady Péťa od Kuby. Dlužím ti knedlík. Spor o svíčkovou není dořešený."
+     }
+    ]
+   },
+   {
+    "id": "o_formal",
+    "label": "„Dobrý večer, píšu ve věci Vaší svíčkové.“",
+    "next": "p1_reply",
+    "tag": "funny",
+    "xp": 8,
+    "chemistry": 2,
+    "flags": [
+     "formal_joke"
+    ],
+    "thread": [
+     {
+      "from": "me",
+      "text": "Dobrý večer, píšu ve věci Vaší svíčkové. S pozdravem Péťa, IT podpora."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p1_reply",
+  "text": "Odpověděla. Do deseti vteřin. Deset! Mám pocit, že mi někdo vyměnil srdce za subwoofer.",
+  "type": "phone",
+  "speaker": "peta",
+  "mood": "surprised",
+  "clock": "21:48",
+  "messages": [
+   {
+    "from": "them",
+    "text": "Péťa! Čekala jsem, že se ozveš tak za rok. 😄 A jo, pamatuju. Hlavně tu hádku.",
+    "if": {
+     "notFlag": [
+      "callback_knedlik",
+      "formal_joke"
+     ]
+    }
+   },
+   {
+    "from": "them",
+    "text": "Haha, Péťo! Houskový. Jinak nepřijímám. 😄",
+    "if": {
+     "flag": "callback_knedlik"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Dobrý večer, pane Péťo 😂 Svíčková je v pořádku, stížnost nepodávám.",
+    "if": {
+     "flag": "formal_joke"
+    }
+   }
+  ]
+ },
+ {
+  "id": "p1_invite",
+  "text": "Teď nebo nikdy. Pozvat ji tak, aby to znělo jako nic, a přitom jako všechno.",
+  "type": "phone",
+  "speaker": "peta",
+  "choices": [
+   {
+    "id": "i_safe",
+    "label": "„Napadlo mě, jestli bys někdy nešla na pivo. Nic velkého – jen pivo a řeč.“",
+    "next": "p1_inv_reply",
+    "tag": "safe",
+    "xp": 8,
+    "chemistry": 3,
+    "thread": [
+     {
+      "from": "me",
+      "text": "Napadlo mě, jestli bys někdy nešla na pivo. Nic velkého – jen pivo a trocha řeči. 🍺"
+     }
+    ]
+   },
+   {
+    "id": "i_bold",
+    "label": "„Půjdeme v pátek na pivo? Znám hospodu s keramickou kachnou.“",
+    "next": "p1_inv_reply",
+    "tag": "bold",
+    "xp": 12,
+    "chemistry": 6,
+    "flags": [
+     "bold_msg"
+    ],
+    "badge": "brave",
+    "thread": [
+     {
+      "from": "me",
+      "text": "Půjdeme v pátek na pivo? Znám hospodu U Zlaté kachny. Je tam keramická kachna v buřince. Víc argumentů nemám."
+     }
+    ]
+   },
+   {
+    "id": "i_mumble",
+    "label": "„Kdybys měla někdy chuť… na pivo… třeba… jen tak…“",
+    "next": "p1_inv_reply",
+    "xp": 3,
+    "chemistry": -3,
+    "flags": [
+     "mumble"
+    ],
+    "thread": [
+     {
+      "from": "me",
+      "text": "Kdybys měla někdy chuť na pivo… nebo tak… třeba někdy… nic zvláštního… jen tak…"
+     }
+    ]
+   },
+   {
+    "id": "i_secret",
+    "label": "„Pivo, nebo knedlík? U Zlaté kachny dávají obojí.“",
+    "next": "p1_inv_reply",
+    "tag": "secret",
+    "xp": 20,
+    "chemistry": 7,
+    "flags": [
+     "bold_msg"
+    ],
+    "thread": [
+     {
+      "from": "me",
+      "text": "Pivo, nebo knedlík? V pátek v hospodě U Zlaté kachny dávají obojí. Dlužím ti oboje. 🍺"
+     }
+    ],
+    "requires": {
+     "flag": "callback_knedlik"
+    }
+   }
+  ]
+ },
+ {
+  "id": "p1_inv_reply",
+  "text": "Řekla jo. Řekla jo?! Dýchej. Teď už jen odpovědět – a rozhodnout, jak rychle.",
+  "type": "phone",
+  "speaker": "peta",
+  "mood": "surprised",
+  "clock": "21:51",
+  "messages": [
+   {
+    "from": "them",
+    "text": "Pivo? 😄 Mám být nervózní, nebo se těšit?",
+    "if": {
+     "notFlag": [
+      "mumble",
+      "bold_msg"
+     ]
+    }
+   },
+   {
+    "from": "them",
+    "text": "Kachna v buřince? Teď jsi mě definitivně koupil. 😂",
+    "if": {
+     "flag": "bold_msg"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Péťo, to byla věta bez konce. 😄 Ale odpověď zní: jo.",
+    "if": {
+     "flag": "mumble"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Navrhni čas a místo."
+   }
+  ]
+ },
+ {
+  "id": "p1_timing",
+  "text": "Kdy odpovědět? Příliš brzy vypadá nadšeně. Příliš pozdě vypadá, že se mi nechce.",
+  "type": "phone",
+  "speaker": "peta",
+  "choices": [
+   {
+    "id": "t_now",
+    "label": "Hned. Nechci hrát hry.",
+    "next": "p1_confirm",
+    "tag": "bold",
+    "xp": 5,
+    "chemistry": 2,
+    "thread": [
+     {
+      "from": "me",
+      "text": "V pátek v 19:00 U Zlaté kachny? 🍺"
+     }
+    ]
+   },
+   {
+    "id": "t_wait",
+    "label": "Chvíli počkat. Dvě minuty. Ať nevypadám, že čekám s telefonem v ruce.",
+    "next": "p1_confirm",
+    "tag": "safe",
+    "xp": 8,
+    "chemistry": 4,
+    "flags": [
+     "waited"
+    ],
+    "badge": "waited",
+    "thread": [
+     {
+      "from": "sys",
+      "text": "O dvě minuty později…"
+     },
+     {
+      "from": "me",
+      "text": "V pátek v 19:00 U Zlaté kachny? 🍺"
+     }
+    ]
+   },
+   {
+    "id": "t_morning",
+    "label": "Nechat to do rána. Ať vypadám zaneprázdněně.",
+    "next": "p1_confirm",
+    "tag": "funny",
+    "xp": 3,
+    "chemistry": -4,
+    "flags": [
+     "late_reply"
+    ],
+    "thread": [
+     {
+      "from": "sys",
+      "text": "Druhý den ráno…"
+     },
+     {
+      "from": "me",
+      "text": "Dobré ráno! V pátek v 19:00 U Zlaté kachny? 🍺"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p1_confirm",
+  "text": "Domluveno. Pátek, sedm večer. Teď už jen přežít dva dny. A vymyslet, co si na sebe vezmu.",
+  "type": "phone",
+  "speaker": "peta",
+  "mood": "smile",
+  "clock": "22:03",
+  "messages": [
+   {
+    "from": "them",
+    "text": "Platí! Budu tam. A Péťo… díky, že ses odvážil. 😊",
+    "if": {
+     "notFlag": "late_reply"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Ty ses tam přes noc utopil v přemýšlení? 😄 Dobře, platí. Pátek, 19:00.",
+    "if": {
+     "flag": "late_reply"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Já budu ta nervózní u dveří. Ty budeš ten nervózní u okna. 🙈"
+   }
+  ]
+ }
+]

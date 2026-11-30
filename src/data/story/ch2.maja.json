@@ -1,0 +1,137 @@
+[
+ {
+  "id": "m2_card",
+  "text": "Pátek, 17:42",
+  "type": "chapter",
+  "chapter": 2,
+  "bg": "room"
+ },
+ {
+  "id": "m2_a",
+  "text": "Pátek, 17:42. Moje skříň: čtrnáct kusů oblečení, z nichž žádný není „ten pravý“. Sedím uprostřed hromady a přemýšlím, jestli má smysl zkoušet třetí variantu.",
+  "type": "thought",
+  "speaker": "maja",
+  "bg": "room",
+  "mood": "nervous",
+  "moods": {
+   "peta": "neutral"
+  }
+ },
+ {
+  "id": "m2_b",
+  "text": "Je to jen pivo. Jen člověk, který se smál mým vtipům, i když nebyly vtipné. Jenže tohle je ten typ „jen“, který člověka stojí tři hodiny před zrcadlem.",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "think"
+ },
+ {
+  "id": "m2_advice",
+  "text": "Potřebuju radu. Od koho?",
+  "type": "thought",
+  "speaker": "maja",
+  "choices": [
+   {
+    "id": "a_tyna",
+    "label": "Zavolat Týně (nejlepší kamarádce).",
+    "next": "m2_tyna",
+    "tag": "safe",
+    "xp": 5,
+    "chemistry": 0
+   },
+   {
+    "id": "a_mirror",
+    "label": "Zeptat se zrcadla.",
+    "next": "m2_mirror",
+    "tag": "funny",
+    "xp": 3,
+    "chemistry": 0
+   },
+   {
+    "id": "a_duck",
+    "label": "Poradit se s gumovou kachnou na poličce (jmenuje se Bořivoj).",
+    "next": "m2_duck",
+    "tag": "funny",
+    "xp": 6,
+    "chemistry": 0
+   }
+  ]
+ },
+ {
+  "id": "m2_tyna",
+  "text": "„Vezmi si to, v čem se cítíš jako ty. A ne tu halenku s volány, ve které vypadáš, že jedeš na besídku do čtvrté třídy.“",
+  "speaker": "tyna",
+  "next": "m2_hint"
+ },
+ {
+  "id": "m2_mirror",
+  "text": "Zrcadlo ukazuje člověka, který je o pět procent hezčí než předevčírem. To se počítá.",
+  "type": "thought",
+  "speaker": "maja",
+  "next": "m2_hint"
+ },
+ {
+  "id": "m2_duck",
+  "text": "Bořivoj mlčí. Má černé oči a naprostý klid. Takhle bych chtěla vypadat před dveřmi hospody.",
+  "type": "thought",
+  "speaker": "maja",
+  "next": "m2_hint"
+ },
+ {
+  "id": "m2_hint",
+  "text": "Poznámka pro sebe: když outfit ladí stylem, dostanu víc XP. A některé kousky se odemknou, až nasbírám dost XP nebo dohraju příběh za druhou postavu.",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "think"
+ },
+ {
+  "id": "m2_wardrobe",
+  "text": "Vyber si, co si vezmeš. Uprav outfit a stiskni Save.",
+  "type": "wardrobe"
+ },
+ {
+  "id": "m2_react",
+  "text": "V zrcadle stojí někdo, kdo se tváří, že se nic neděje. Úspěšně: z devadesáti procent.",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "smile",
+  "variants": [
+   {
+    "if": {
+     "style": "elegant"
+    },
+    "text": "Elegantní. Skoro jako dospělá. Doufám, že u prvního piva nebudu muset nikomu vysvětlovat, proč jsem se takhle oblékla."
+   },
+   {
+    "if": {
+     "style": "sporty"
+    },
+    "text": "Sportovní. Pro případ, že bych musela rychle prchnout. Nebo hrát šipky."
+   },
+   {
+    "if": {
+     "style": "cozy"
+    },
+    "text": "Útulná jako kočka na topení. Kdyby se rozhovor zadrhl, aspoň to nebude nepohodlné."
+   },
+   {
+    "if": {
+     "style": "goofy"
+    },
+    "text": "Praštěná. Když se budu smát sama sobě, nebude to trapné – bude to koncept."
+   },
+   {
+    "if": {
+     "style": "edgy"
+    },
+    "text": "Drzá. Poznávám tu holku. Přesvědčuju se, že ji mám ráda."
+   }
+  ]
+ },
+ {
+  "id": "m2_end",
+  "text": "Za deset minut vyrazit. Beru klíče, kabelku a doufám, že dech, který jsem před dvěma hodinami ztratila, někde najdu.",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "nervous"
+ }
+]

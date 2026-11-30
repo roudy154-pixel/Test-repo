@@ -1,0 +1,819 @@
+[
+ {
+  "id": "m3_card",
+  "text": "Pátek, 19:00 – U Zlaté kachny",
+  "type": "chapter",
+  "chapter": 3,
+  "bg": "pub"
+ },
+ {
+  "id": "m3_1",
+  "text": "Hospoda U Zlaté kachny. Pět minut před sedmou. Mája stojí před dveřmi a dělá dechová cvičení, která našla na internetu. Nefungují.",
+  "bg": "pub",
+  "moods": {
+   "maja": "nervous",
+   "peta": "neutral"
+  },
+  "effects": {
+   "reveal": "arrived_early"
+  }
+ },
+ {
+  "id": "m3_2",
+  "text": "Je to jen pivo. Je to jen člověk. Jen člověk, který se smál mým vtipům, i když nebyly vtipné. Vlastně jsem nikdy nezjistila, jestli byly.",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "nervous"
+ },
+ {
+  "id": "m3_3",
+  "text": "Vejde dovnitř. U okna sedí Péťa a snaží se vypadat uvolněně. Vypadá přesně jako někdo, kdo se snaží vypadat uvolněně.",
+  "moods": {
+   "maja": "blush",
+   "peta": "nervous"
+  }
+ },
+ {
+  "id": "m3_4",
+  "text": "Je tady. Má stejný nervózní výraz, jaký si pamatuju z Kubovy kuchyně. Je to tak roztomilé, že mě to štve.",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "blush",
+  "variants": [
+   {
+    "if": {
+     "partnerStyle": "elegant"
+    },
+    "text": "Je tady. V tomhle vypadá, jako by šel na schůzku s ministrem. Já jdu na pivo. Buď jsem nepřipravená já, nebo on přehání."
+   },
+   {
+    "if": {
+     "partnerStyle": "sporty"
+    },
+    "text": "Je tady. Vypadá, jako by po pivu chtěl vyběhnout na Sněžku. Já bych vyběhla maximálně k pokladně."
+   },
+   {
+    "if": {
+     "partnerStyle": "cozy"
+    },
+    "text": "Je tady. V tomhle vypadá jako někdo, koho by člověk nejradši zabalil do deky. Ne že bych přemýšlela o dekách."
+   },
+   {
+    "if": {
+     "partnerStyle": "goofy"
+    },
+    "text": "Je tady. Má na sobě něco, co mi dává jasný signál: tenhle večer nebude nuda. Nebo trapas. Nebo obojí."
+   },
+   {
+    "if": {
+     "partnerStyle": "edgy"
+    },
+    "text": "Je tady. Vypadá, jako by měl tajemství. Pak se podívá do jídelního lístku a zbledne."
+   }
+  ]
+ },
+ {
+  "id": "m3_5",
+  "text": "Ahoj! Ty jsi… přišla. To je skvělé. Myslím – samozřejmě, že jsi přišla.",
+  "speaker": "peta",
+  "mood": "nervous"
+ },
+ {
+  "id": "m3_6",
+  "text": "Péťa vstává a rozpíná ruce. Mája – nezávisle na tom – natahuje ruku.",
+  "moods": {
+   "maja": "surprised",
+   "peta": "surprised"
+  }
+ },
+ {
+  "id": "m3_greet",
+  "text": "Dvě vteřiny. Přijmout objetí, nebo trvat na ruce? Nebo… zamávat?",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "surprised",
+  "choices": [
+   {
+    "id": "g_hug",
+    "label": "Změnit plán za pochodu a přijmout objetí.",
+    "next": "m3_g_hug",
+    "tag": "bold",
+    "xp": 10,
+    "chemistry": 3,
+    "flags": [
+     "hug"
+    ]
+   },
+   {
+    "id": "g_hand",
+    "label": "Trvat na podání ruky.",
+    "next": "m3_g_hand",
+    "tag": "safe",
+    "xp": 5,
+    "chemistry": -1,
+    "flags": [
+     "handshake"
+    ]
+   },
+   {
+    "id": "g_wave",
+    "label": "Zamávat a ustoupit o krok zpět.",
+    "next": "m3_g_wave",
+    "tag": "funny",
+    "xp": 6,
+    "chemistry": 2,
+    "flags": [
+     "wave"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m3_g_hug",
+  "text": "Mája změní plán o půl vteřiny pozdě. Skončí to objetím jedné ruky, jedné kabelky a jednoho ramene, které zřejmě patří Péťovi.",
+  "moods": {
+   "maja": "laugh",
+   "peta": "blush"
+  },
+  "effects": {
+   "reveal": "greeting_panic"
+  },
+  "next": "m3_g_join"
+ },
+ {
+  "id": "m3_g_hand",
+  "text": "Mája trvá na ruce. Péťa trvá na objetí. Výsledek: Péťa velmi vřele objímá její zápěstí.",
+  "moods": {
+   "maja": "laugh",
+   "peta": "blush"
+  },
+  "effects": {
+   "reveal": "greeting_panic"
+  },
+  "next": "m3_g_join"
+ },
+ {
+  "id": "m3_g_wave",
+  "text": "Mája zamává. Péťa zamává. Chvíli to vypadá jako komunikační protokol, který nikdo z nich neovládá.",
+  "moods": {
+   "maja": "laugh",
+   "peta": "blush"
+  },
+  "effects": {
+   "reveal": "greeting_panic"
+  },
+  "next": "m3_g_join"
+ },
+ {
+  "id": "m3_g_join",
+  "text": "Takže jsem tě objal. Nebo nás. Nebo tvoje zápěstí. Prostě se to stalo. Posaď se!",
+  "speaker": "peta",
+  "mood": "laugh",
+  "variants": [
+   {
+    "if": {
+     "flag": "handshake"
+    },
+    "text": "Takže ruka. Dobře. Jako na pohovoru. Nebo na schůzce s bankéřem. Posaď se!"
+   },
+   {
+    "if": {
+     "flag": "wave"
+    },
+    "text": "Zamávali jsme si dvakrát. Takže jsme oficiálně kamarádi. Posaď se!"
+   }
+  ]
+ },
+ {
+  "id": "m3_7",
+  "text": "U stolu se objeví pan Karel, číšník s výrazem člověka, který viděl všechno a většinu z toho zapomněl.",
+  "moods": {
+   "maja": "smile",
+   "peta": "nervous"
+  }
+ },
+ {
+  "id": "m3_8",
+  "text": "Co to bude, mladí?",
+  "speaker": "karel"
+ },
+ {
+  "id": "m3_order",
+  "text": "Pivo, které neprozradí, jak moc mám stažený žaludek.",
+  "type": "thought",
+  "speaker": "maja",
+  "choices": [
+   {
+    "id": "b_light",
+    "label": "Desítku. Žádné pokusy.",
+    "next": "m3_9",
+    "tag": "safe",
+    "xp": 5,
+    "chemistry": 1,
+    "flags": [
+     "beer_light"
+    ]
+   },
+   {
+    "id": "b_dark",
+    "label": "Tmavé. A smažený sýr na sdílení.",
+    "next": "m3_9",
+    "tag": "bold",
+    "xp": 8,
+    "chemistry": 2,
+    "flags": [
+     "beer_dark"
+    ]
+   },
+   {
+    "id": "b_zero",
+    "label": "Birell. Dnes chci mít pod kontrolou, co řeknu.",
+    "next": "m3_9",
+    "tag": "funny",
+    "xp": 8,
+    "chemistry": 2,
+    "flags": [
+     "beer_zero"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m3_9",
+  "text": "Já taky desítku. Dvakrát desítku, prosím.",
+  "speaker": "peta",
+  "mood": "smile",
+  "variants": [
+   {
+    "if": {
+     "flag": "beer_dark"
+    },
+    "text": "Tmavé! Tak to si dám taky. A ten sýr. Určitě ten sýr."
+   },
+   {
+    "if": {
+     "flag": "beer_zero"
+    },
+    "text": "Birell? Respektuju. Já si dám… no. Pivo. Ne, počkej. Pivo."
+   }
+  ]
+ },
+ {
+  "id": "m3_10",
+  "text": "Dva. Hned to bude.",
+  "speaker": "karel",
+  "variants": [
+   {
+    "if": {
+     "flag": "beer_zero"
+    },
+    "text": "Birell a pivo. Nejnadějnější rande tohohle týdne."
+   }
+  ]
+ },
+ {
+  "id": "m3_11",
+  "text": "Karel odejde. Nastane to ticho. Takové, při kterém slyšíš ledničku v kuchyni, vlastní tep a vzdálené kachní zakvákání, které si možná jen domýšlíš.",
+  "moods": {
+   "maja": "nervous",
+   "peta": "nervous"
+  }
+ },
+ {
+  "id": "m3_12",
+  "text": "Ticho. Ledovec. Titanic. Něco řekni, Májo.",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "nervous",
+  "choices": [
+   {
+    "id": "s_work",
+    "label": "„Tak jaký byl tvůj týden? Přežil jsi to?“",
+    "next": "m3_s_work",
+    "tag": "safe",
+    "xp": 5,
+    "chemistry": 1
+   },
+   {
+    "id": "s_early",
+    "label": "„Ty jsi tady asi od rána, viď?“",
+    "next": "m3_s_early",
+    "tag": "funny",
+    "xp": 8,
+    "chemistry": 4,
+    "flags": [
+     "noticed"
+    ]
+   },
+   {
+    "id": "s_bold",
+    "label": "„Napsal jsi mi tak odvážně, že jsem to chtěla zarámovat.“",
+    "next": "m3_s_bold",
+    "tag": "bold",
+    "xp": 10,
+    "chemistry": 5
+   },
+   {
+    "id": "s_secret",
+    "label": "„Dlužíš mi knedlík. Kde ho máš?“",
+    "next": "m3_s_secret",
+    "tag": "secret",
+    "xp": 20,
+    "chemistry": 6,
+    "requires": {
+     "flag": "teased"
+    }
+   }
+  ]
+ },
+ {
+  "id": "m3_s_work",
+  "text": "Přežil. Teda – po třech hovorech, jestli zkoušeli „vypnout a zapnout“. Tak jsem to zkusil na sebe. Funguje to.",
+  "speaker": "peta",
+  "mood": "smile",
+  "moods": {
+   "maja": "smile"
+  },
+  "next": "m3_14"
+ },
+ {
+  "id": "m3_s_early",
+  "text": "Já? Ne! No… ano. Přišel jsem dřív. Ale jen proto, že MHD jela rychleji, než jsem čekal.",
+  "speaker": "peta",
+  "mood": "nervous",
+  "moods": {
+   "maja": "laugh"
+  },
+  "next": "m3_14"
+ },
+ {
+  "id": "m3_s_bold",
+  "text": "Zarámovat? To… to jsem vůbec nečekal. Beru to jako kompliment. Hlasitě.",
+  "speaker": "peta",
+  "mood": "blush",
+  "moods": {
+   "maja": "blush"
+  },
+  "next": "m3_14"
+ },
+ {
+  "id": "m3_s_secret",
+  "text": "Knedlík! Jasně. Je tady. Jenom je neviditelný. Je to prémiový knedlík.",
+  "speaker": "peta",
+  "mood": "laugh",
+  "moods": {
+   "maja": "laugh"
+  },
+  "next": "m3_14"
+ },
+ {
+  "id": "m3_14",
+  "text": "Péťa se rozpovídá o práci v IT podpoře. Čím víc mluví, tím víc používá ruce.",
+  "moods": {
+   "maja": "smile",
+   "peta": "smile"
+  }
+ },
+ {
+  "id": "m3_15",
+  "text": "A právě když rukama ukazuje, jak dlouhý byl ten kabel, najde Mája – natahující se pro ubrousek – jeho pivo. Loket. Sklenice. Fyzika.",
+  "moods": {
+   "maja": "surprised",
+   "peta": "surprised"
+  }
+ },
+ {
+  "id": "m3_spill",
+  "text": "Pivo. Na jeho rukávu. Na stole. Na ubrusu. Co teď?",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "surprised",
+  "choices": [
+   {
+    "id": "sp_help",
+    "label": "Okamžitě mu pomoct a vysušit rukáv ubrouskem.",
+    "next": "m3_sp_help",
+    "tag": "safe",
+    "xp": 5,
+    "chemistry": 2
+   },
+   {
+    "id": "sp_laugh",
+    "label": "Vyprsknout smíchy. Nahlas.",
+    "next": "m3_sp_laugh",
+    "tag": "funny",
+    "xp": 8,
+    "chemistry": 4,
+    "flags": [
+     "laughed"
+    ]
+   },
+   {
+    "id": "sp_duck",
+    "label": "Svalit to na kachnu na polici.",
+    "next": "m3_sp_duck",
+    "tag": "funny",
+    "xp": 12,
+    "chemistry": 5,
+    "flags": [
+     "duck"
+    ],
+    "badge": "duck"
+   },
+   {
+    "id": "sp_hide",
+    "label": "Schovat se za jídelní lístek.",
+    "next": "m3_sp_hide",
+    "tag": "funny",
+    "xp": 4,
+    "chemistry": 2,
+    "badge": "trapas"
+   }
+  ]
+ },
+ {
+  "id": "m3_sp_help",
+  "text": "Díky. Máš v tom talent. Ne v rozlévání – v zachraňování. Teda… v obojím.",
+  "speaker": "peta",
+  "mood": "blush",
+  "moods": {
+   "maja": "smile"
+  },
+  "next": "m3_16"
+ },
+ {
+  "id": "m3_sp_laugh",
+  "text": "Ty se směješ?! Tohle je moje první rande, mám na rukávu pivo a ty se SMĚJEŠ? … No dobře, je to vtipné.",
+  "speaker": "peta",
+  "mood": "laugh",
+  "moods": {
+   "maja": "laugh"
+  },
+  "next": "m3_16"
+ },
+ {
+  "id": "m3_sp_duck",
+  "text": "Kachna? TA kachna? Vždyť… vždyť má přesně takový podezřelý výraz.",
+  "speaker": "peta",
+  "mood": "surprised",
+  "moods": {
+   "maja": "laugh"
+  },
+  "next": "m3_16"
+ },
+ {
+  "id": "m3_sp_hide",
+  "text": "Májo? Jsi tam? Nevidím tě. Jsi úplně za jídelním lístkem. Jídelní lístek má dvě stránky a ty jsi na obou.",
+  "speaker": "peta",
+  "mood": "laugh",
+  "moods": {
+   "maja": "nervous"
+  },
+  "next": "m3_16"
+ },
+ {
+  "id": "m3_16",
+  "text": "Hadr. A příště si, slečno, nechte ruce na stole. Ten ubrus má citovou hodnotu.",
+  "speaker": "karel"
+ },
+ {
+  "id": "m3_17",
+  "text": "Dobře. Takže – dořešíme to? Svíčková, nebo guláš. Teď. Beze lhaní.",
+  "speaker": "peta",
+  "mood": "smile",
+  "moods": {
+   "maja": "nervous"
+  },
+  "choices": [
+   {
+    "id": "k_svic",
+    "label": "„Svíčková. Vždycky a navždy.“",
+    "next": "m3_k_svic",
+    "tag": "bold",
+    "xp": 8,
+    "chemistry": 3,
+    "flags": [
+     "stubborn"
+    ]
+   },
+   {
+    "id": "k_concede",
+    "label": "„Řekněme, že guláš má taky svoje kouzlo. Když se nikdo nedívá.“",
+    "next": "m3_k_concede",
+    "tag": "bold",
+    "xp": 10,
+    "chemistry": 6,
+    "flags": [
+     "concede"
+    ]
+   },
+   {
+    "id": "k_both",
+    "label": "„Obojí. Je mi líto, ale jsem pro dvojvládí.“",
+    "next": "m3_k_both",
+    "tag": "funny",
+    "xp": 12,
+    "chemistry": 4
+   }
+  ]
+ },
+ {
+  "id": "m3_k_svic",
+  "text": "Pevné postoje. Respektuju. Takže na gulášový odpor jsi tvrdohlavá. Dobrý základ.",
+  "speaker": "peta",
+  "mood": "smile",
+  "moods": {
+   "maja": "smile"
+  },
+  "next": "m3_18"
+ },
+ {
+  "id": "m3_k_concede",
+  "text": "Počkej – to je… to je největší diplomatický úspěch mého života.",
+  "speaker": "peta",
+  "mood": "blush",
+  "moods": {
+   "maja": "laugh"
+  },
+  "next": "m3_18"
+ },
+ {
+  "id": "m3_k_both",
+  "text": "Dvojvládí. Takže nic nerozhodneme a dáme si obojí. To je nejlepší možný výsledek.",
+  "speaker": "peta",
+  "mood": "laugh",
+  "moods": {
+   "maja": "laugh"
+  },
+  "next": "m3_18"
+ },
+ {
+  "id": "m3_18",
+  "text": "Poslední otázka, jinak se nedá. Houskový, nebo bramborový?",
+  "speaker": "peta",
+  "mood": "wink"
+ },
+ {
+  "id": "m3_19",
+  "text": "„Houskový!“ vykřiknou oba ve stejnou chvíli. Pak se na sebe podívají. Pak se začnou smát.",
+  "moods": {
+   "maja": "laugh",
+   "peta": "laugh"
+  },
+  "effects": {
+   "xp": 10,
+   "chemistry": 6
+  }
+ },
+ {
+  "id": "m3_jukebox",
+  "text": "Z jukeboxu se rozběhne hit z devadesátek. Nikdo z nich ho nepřizná. Oba ho umí zpaměti.",
+  "moods": {
+   "maja": "surprised",
+   "peta": "smile"
+  }
+ },
+ {
+  "id": "m3_jchoice",
+  "text": "Znám každé slovo. Každé. I to, o kterém jsem si myslela, že jsem ho zapomněla.",
+  "type": "thought",
+  "speaker": "maja",
+  "mood": "nervous",
+  "choices": [
+   {
+    "id": "j_sing",
+    "label": "Zpívat nahlas. Do poslední sloky.",
+    "next": "m3_j_sing",
+    "tag": "bold",
+    "xp": 12,
+    "chemistry": 6,
+    "flags": [
+     "sang"
+    ],
+    "badge": "singalong",
+    "reveal": "jukebox"
+   },
+   {
+    "id": "j_pretend",
+    "label": "Předstírat, že tu písničku nikdy neslyšela.",
+    "next": "m3_j_pretend",
+    "tag": "safe",
+    "xp": 3,
+    "chemistry": -3,
+    "flags": [
+     "pretended"
+    ]
+   },
+   {
+    "id": "j_duck",
+    "label": "Zazpívat sbor kachně na polici.",
+    "next": "m3_j_duck",
+    "tag": "funny",
+    "xp": 10,
+    "chemistry": 4,
+    "flags": [
+     "duck"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m3_j_sing",
+  "text": "Počkej! Ty znáš i druhou sloku?! To neumí nikdo!",
+  "speaker": "peta",
+  "mood": "laugh",
+  "moods": {
+   "maja": "laugh"
+  },
+  "next": "m3_21"
+ },
+ {
+  "id": "m3_j_pretend",
+  "text": "Lžeš. Pohybuješ rty. Já to vidím.",
+  "speaker": "peta",
+  "mood": "wink",
+  "moods": {
+   "maja": "nervous"
+  },
+  "next": "m3_21"
+ },
+ {
+  "id": "m3_j_duck",
+  "text": "Zpíváš kachně! Kachna se tváří, že neslyší. Ale vidím jí v očích, že se jí to líbí.",
+  "speaker": "peta",
+  "mood": "laugh",
+  "moods": {
+   "maja": "laugh"
+  },
+  "next": "m3_21"
+ },
+ {
+  "id": "m3_21",
+  "text": "Někdy v polovině druhého piva si Mája všimne, že už pár minut nehlídá každé slovo. A že jí to vůbec nevadí.",
+  "moods": {
+   "maja": "smile",
+   "peta": "blush"
+  }
+ },
+ {
+  "id": "m3_22",
+  "text": "Můžu se zeptat? Proč jsi vlastně řekla ano? Čekal jsem pět vymluv a smajlík.",
+  "speaker": "peta",
+  "mood": "think",
+  "moods": {
+   "maja": "surprised"
+  },
+  "choices": [
+   {
+    "id": "w_honest",
+    "label": "„Protože jsem celé tři týdny čekala, kdy se ozveš.“",
+    "next": "m3_w_honest",
+    "tag": "bold",
+    "xp": 15,
+    "chemistry": 7,
+    "flags": [
+     "honest"
+    ]
+   },
+   {
+    "id": "w_knedlik",
+    "label": "„Dlužíš mi knedlík. To se nedá ignorovat.“",
+    "next": "m3_w_knedlik",
+    "tag": "funny",
+    "xp": 8,
+    "chemistry": 2
+   },
+   {
+    "id": "w_curious",
+    "label": "„Z čisté zvědavosti. Chtěla jsem vidět, jestli ten kachní pub opravdu existuje.“",
+    "next": "m3_w_curious",
+    "tag": "funny",
+    "xp": 6,
+    "chemistry": 2
+   }
+  ]
+ },
+ {
+  "id": "m3_w_honest",
+  "text": "Tři týdny? Já myslel, že čekám jen já. Takže jsme čekali oba a nikdo nic nedělal. To je… geniální.",
+  "speaker": "peta",
+  "mood": "blush",
+  "moods": {
+   "maja": "blush"
+  },
+  "next": "m3_23"
+ },
+ {
+  "id": "m3_w_knedlik",
+  "text": "To nejde ignorovat. Beru. Další knedlík bude patřit tobě.",
+  "speaker": "peta",
+  "mood": "laugh",
+  "moods": {
+   "maja": "laugh"
+  },
+  "next": "m3_23"
+ },
+ {
+  "id": "m3_w_curious",
+  "text": "Takže existuje. A je lepší než reklama. Mimochodem, žádná reklama není.",
+  "speaker": "peta",
+  "mood": "smile",
+  "moods": {
+   "maja": "smile"
+  },
+  "next": "m3_23"
+ },
+ {
+  "id": "m3_23",
+  "text": "Čas letí způsobem, jakým letí jen u věcí, na kterých záleží.",
+  "moods": {
+   "maja": "smile",
+   "peta": "smile"
+  }
+ },
+ {
+  "id": "m3_24",
+  "text": "Zavíráme za čtvrt hodiny, mladí. A dneska už jen v hotovosti.",
+  "speaker": "karel"
+ },
+ {
+  "id": "m3_bill",
+  "text": "Já platím. Pozval jsem tě. To je jediné pravidlo, které jsem dnes večer nezkazil.",
+  "speaker": "peta",
+  "mood": "blush",
+  "moods": {
+   "maja": "smile"
+  },
+  "choices": [
+   {
+    "id": "bill_next",
+    "label": "„Dobře. Ale příště platím já.“",
+    "next": "m3_b_next",
+    "tag": "bold",
+    "xp": 10,
+    "chemistry": 5,
+    "flags": [
+     "paid"
+    ],
+    "reveal": "bill_plan"
+   },
+   {
+    "id": "bill_half",
+    "label": "„Půlka je půlka. Mám v kabelce hotovost přichystanou.“",
+    "next": "m3_b_half",
+    "tag": "safe",
+    "xp": 6,
+    "chemistry": 2
+   },
+   {
+    "id": "bill_darts",
+    "label": "„Vsadíme se v šipkách. Kdo prohraje, platí.“",
+    "next": "m3_b_darts",
+    "tag": "bold",
+    "xp": 10,
+    "chemistry": 4,
+    "flags": [
+     "darts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m3_b_next",
+  "text": "Příště. To jsi řekla. Slyšel jsem to. Svědkem je kachna.",
+  "speaker": "peta",
+  "mood": "blush",
+  "moods": {
+   "maja": "blush"
+  },
+  "next": "m3_end"
+ },
+ {
+  "id": "m3_b_half",
+  "text": "Dobře. Rovná půlka. Jsi první člověk, který mi s účtem dnes pomohl. Až do poslední koruny.",
+  "speaker": "peta",
+  "mood": "smile",
+  "moods": {
+   "maja": "smile"
+  },
+  "next": "m3_end"
+ },
+ {
+  "id": "m3_b_darts",
+  "text": "Péťa hodí trojku, jedničku a jednou trefí zeď. Mája dvakrát střed. „Zdědila jsem to po dědovi,“ řekne skromně. Péťa platí a je za to nadšený.",
+  "moods": {
+   "maja": "laugh",
+   "peta": "laugh"
+  },
+  "next": "m3_end"
+ },
+ {
+  "id": "m3_end",
+  "text": "Venku se pomalu rozlévá noc. A s ní i otázka, jestli to právě skončilo – nebo teprve začíná.",
+  "bg": "pub",
+  "moods": {
+   "maja": "smile",
+   "peta": "smile"
+  }
+ }
+]

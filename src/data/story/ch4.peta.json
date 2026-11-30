@@ -1,0 +1,447 @@
+[
+ {
+  "id": "p4_card",
+  "text": "Půlnoc se blíží",
+  "type": "chapter",
+  "chapter": 4,
+  "bg": "street"
+ },
+ {
+  "id": "p4_1",
+  "text": "Ulice je prázdná a vlhká. Za nimi se ještě ozývá jukebox, jako by se hospoda loučila.",
+  "bg": "street",
+  "moods": {
+   "maja": "smile",
+   "peta": "smile"
+  }
+ },
+ {
+  "id": "p4_2",
+  "text": "Půjdeme kousek pěšky? Mně vůbec není zima. Nebo mi je, ale je mi to jedno.",
+  "speaker": "maja",
+  "mood": "smile"
+ },
+ {
+  "id": "p4_3",
+  "text": "Procházka. Bezpečný druh rande: nikdo na tebe nemůže koukat zblízka, když oba koukáte dopředu.",
+  "type": "thought",
+  "speaker": "peta",
+  "mood": "smile",
+  "choices": [
+   {
+    "id": "w_park",
+    "label": "Vzít ji zkratkou přes park.",
+    "next": "p4_r_park",
+    "tag": "bold",
+    "xp": 8,
+    "chemistry": 3
+   },
+   {
+    "id": "w_main",
+    "label": "Jít po hlavní, ať nevypadám jako někdo, kdo něco plánuje.",
+    "next": "p4_r_main",
+    "tag": "safe",
+    "xp": 5,
+    "chemistry": 1
+   },
+   {
+    "id": "w_detour",
+    "label": "Navrhnout nejdelší možnou cestu: „Jsem fanoušek zacházek.“",
+    "next": "p4_r_detour",
+    "tag": "funny",
+    "xp": 10,
+    "chemistry": 5,
+    "flags": [
+     "detour"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p4_r_park",
+  "text": "V parku na lavičce sedí dvě kachny. Skutečné. Mája se zastaví. „To je znamení,“ řekne. „Nebo večeře,“ dodá Péťa.",
+  "moods": {
+   "maja": "laugh",
+   "peta": "smile"
+  },
+  "next": "p4_5"
+ },
+ {
+  "id": "p4_r_main",
+  "text": "Jdou po hlavní. Svítí výlohy, svítí semafor pro nikoho. A Mája je pořád vedle něj. To stačí.",
+  "moods": {
+   "maja": "smile",
+   "peta": "blush"
+  },
+  "next": "p4_5"
+ },
+ {
+  "id": "p4_r_detour",
+  "text": "Zacházky? Dobře. Jsem pro. Dlouhá cesta je jediná, na které se dá mluvit bez scénáře.",
+  "speaker": "maja",
+  "mood": "laugh",
+  "moods": {
+   "peta": "smile"
+  },
+  "next": "p4_5"
+ },
+ {
+  "id": "p4_5",
+  "text": "Víš, že jsem jako malá chtěla být kachnou? Nebyl to žádný rozmar. Byla to životní dráha.",
+  "speaker": "maja",
+  "mood": "smile",
+  "moods": {
+   "peta": "surprised"
+  }
+ },
+ {
+  "id": "p4_6",
+  "text": "Vyprosila jsem si kostým. Nosila jsem ho do školky tři měsíce. Mám v něm dokonce fotku do průkazky.",
+  "speaker": "maja",
+  "mood": "laugh",
+  "moods": {
+   "peta": "laugh"
+  },
+  "choices": [
+   {
+    "id": "d_photo",
+    "label": "„Chci tu fotku vidět. Je to podmínka dalšího rande.“",
+    "next": "p4_d_photo",
+    "tag": "bold",
+    "xp": 10,
+    "chemistry": 5,
+    "flags": [
+     "nextdate"
+    ]
+   },
+   {
+    "id": "d_it",
+    "label": "„Já chodím do práce taky v kostýmu. V IT se nikdo neptá.“",
+    "next": "p4_d_it",
+    "tag": "funny",
+    "xp": 8,
+    "chemistry": 3
+   },
+   {
+    "id": "d_cute",
+    "label": "„To je nejroztomilejší věc, kterou jsem dnes slyšel.“",
+    "next": "p4_d_cute",
+    "tag": "safe",
+    "xp": 10,
+    "chemistry": 6,
+    "flags": [
+     "cute"
+    ]
+   },
+   {
+    "id": "d_secret",
+    "label": "„To vysvětluje, proč jsi dnes na kachnu v hospodě mrkla dvakrát.“",
+    "next": "p4_d_secret",
+    "tag": "secret",
+    "xp": 20,
+    "chemistry": 6,
+    "reveal": "duck_pact",
+    "requires": {
+     "flag": "duck"
+    }
+   }
+  ]
+ },
+ {
+  "id": "p4_d_photo",
+  "text": "Podmínka dalšího rande. Dobře. Přinesu ji. Ale se smlouvou o mlčenlivosti.",
+  "speaker": "maja",
+  "mood": "blush",
+  "moods": {
+   "peta": "smile"
+  },
+  "next": "p4_8"
+ },
+ {
+  "id": "p4_d_it",
+  "text": "Takže ty chodíš v kostýmu! A za co? Dopravní kužel?",
+  "speaker": "maja",
+  "mood": "laugh",
+  "moods": {
+   "peta": "laugh"
+  },
+  "next": "p4_8"
+ },
+ {
+  "id": "p4_d_cute",
+  "text": "Nejroztomilejší? To je nad moje očekávání. Takže ten kostým funguje i po letech.",
+  "speaker": "maja",
+  "mood": "blush",
+  "moods": {
+   "peta": "blush"
+  },
+  "next": "p4_8"
+ },
+ {
+  "id": "p4_d_secret",
+  "text": "To není pravda! Nemrkla jsem! Dobře, mrkla. Ale ona první.",
+  "speaker": "maja",
+  "mood": "laugh",
+  "moods": {
+   "peta": "laugh"
+  },
+  "next": "p4_8"
+ },
+ {
+  "id": "p4_8",
+  "text": "Došli k lavičce u řeky. Voda odráží světla jako rozlitý zlatý inkoust. Sednou si – ne moc blízko, ne moc daleko. Tak akorát na to, aby se to dalo dvakrát přepočítat.",
+  "bg": "river",
+  "moods": {
+   "maja": "smile",
+   "peta": "nervous"
+  }
+ },
+ {
+  "id": "p4_9",
+  "text": "Můžu ti říct něco hloupého? Po Kubově oslavě jsem smazala všechny seznamovací aplikace. Všechny. Nevím proč. Měla jsem pocit, že je už nebudu potřebovat.",
+  "speaker": "maja",
+  "mood": "think",
+  "effects": {
+   "reveal": "app_deleted"
+  },
+  "moods": {
+   "peta": "surprised"
+  }
+ },
+ {
+  "id": "p4_10",
+  "text": "Smazala. Po oslavě. A já přesně včera večer, ve 21:12. A ve 21:13 jsem ti napsal.",
+  "type": "thought",
+  "speaker": "peta",
+  "mood": "surprised",
+  "choices": [
+   {
+    "id": "c_honest",
+    "label": "„Já taky. Včera večer. A o minutu později jsem ti napsal.“",
+    "next": "p4_c_honest",
+    "tag": "bold",
+    "xp": 15,
+    "chemistry": 8,
+    "flags": [
+     "honest"
+    ]
+   },
+   {
+    "id": "c_joke",
+    "label": "„Taky? To je shoda. Máš taky pocit, že tě algoritmus nezná?“",
+    "next": "p4_c_joke",
+    "tag": "funny",
+    "xp": 8,
+    "chemistry": 2
+   },
+   {
+    "id": "c_safe",
+    "label": "„To je rozumné rozhodnutí.“",
+    "next": "p4_c_safe",
+    "tag": "safe",
+    "xp": 3,
+    "chemistry": 0
+   }
+  ]
+ },
+ {
+  "id": "p4_c_honest",
+  "text": "Včera? A po minutě… Péťo. To je ten nejhorší a nejkrásnější plán, jaký jsem kdy slyšela.",
+  "speaker": "maja",
+  "mood": "blush",
+  "moods": {
+   "peta": "blush"
+  },
+  "next": "p4_branch"
+ },
+ {
+  "id": "p4_c_joke",
+  "text": "Algoritmus tě nezná. Algoritmus nepočítal s kachnou.",
+  "speaker": "maja",
+  "mood": "laugh",
+  "moods": {
+   "peta": "smile"
+  },
+  "next": "p4_branch"
+ },
+ {
+  "id": "p4_c_safe",
+  "text": "Rozumné. Ano. Jsem rozumná. Tohle je rozumné rande.",
+  "speaker": "maja",
+  "mood": "smile",
+  "moods": {
+   "peta": "nervous"
+  },
+  "next": "p4_branch"
+ },
+ {
+  "id": "p4_branch",
+  "type": "branch",
+  "branch": [
+   {
+    "if": {
+     "chemMin": 62,
+     "flag": "honest"
+    },
+    "next": "p4_f_1"
+   },
+   {
+    "if": {
+     "chemMin": 50
+    },
+    "next": "p4_s_1"
+   }
+  ],
+  "next": "p4_n_1"
+ },
+ {
+  "id": "p4_f_1",
+  "text": "Víš, co mi dneska došlo? Že tohle je poslední první rande, jaké budu mít.",
+  "speaker": "maja",
+  "mood": "blush",
+  "moods": {
+   "peta": "surprised"
+  }
+ },
+ {
+  "id": "p4_f_2",
+  "text": "Poslední první rande. Takové věty se říkají v hlavě, ne nahlas. Ona to řekla nahlas. A já mám v hlavě jen kachnu.",
+  "type": "thought",
+  "speaker": "peta",
+  "mood": "blush",
+  "choices": [
+   {
+    "id": "f_hand",
+    "label": "Vzít ji za ruku.",
+    "next": "p4_f_hand",
+    "tag": "safe",
+    "xp": 15,
+    "chemistry": 5
+   },
+   {
+    "id": "f_joke",
+    "label": "„Takže bychom měli zajít na druhé. Aby to nebylo jen jednorázové.“",
+    "next": "p4_f_joke",
+    "tag": "funny",
+    "xp": 15,
+    "chemistry": 5
+   },
+   {
+    "id": "f_kiss",
+    "label": "Políbit ji.",
+    "next": "p4_f_kiss",
+    "tag": "bold",
+    "xp": 20,
+    "chemistry": 6
+   }
+  ]
+ },
+ {
+  "id": "p4_f_hand",
+  "text": "Péťa ji vezme za ruku. Je teplá. A Mája ji nechá.",
+  "moods": {
+   "maja": "blush",
+   "peta": "blush"
+  },
+  "next": "p4_f_end"
+ },
+ {
+  "id": "p4_f_joke",
+  "text": "Druhé. Ano. A třetí. A potom budeme muset vymyslet, jak vypadá obyčejný pátek.",
+  "speaker": "maja",
+  "mood": "laugh",
+  "moods": {
+   "peta": "laugh"
+  },
+  "next": "p4_f_end"
+ },
+ {
+  "id": "p4_f_kiss",
+  "text": "Péťa se nakloní. Mája se nakloní. Kdesi v dálce zakváká kachna. Jestli je to znamení, je to to nejhloupější a nejlepší, jaké kdy dostal.",
+  "moods": {
+   "maja": "blush",
+   "peta": "blush"
+  },
+  "next": "p4_f_end"
+ },
+ {
+  "id": "p4_f_end",
+  "text": "Sedí ještě dlouho. Voda plyne, jako by měla čas. A Péťa si poprvé za dlouho nepřipadá jako někdo, kdo něco hledá. Jen jako někdo, kdo to našel.",
+  "moods": {
+   "maja": "blush",
+   "peta": "smile"
+  },
+  "effects": {
+   "reveal": "last_line"
+  },
+  "next": "p5_forever"
+ },
+ {
+  "id": "p4_s_1",
+  "text": "Tohle byl nejlepší nepovedený první večer, jaký jsem kdy měla.",
+  "speaker": "maja",
+  "mood": "smile",
+  "moods": {
+   "peta": "blush"
+  }
+ },
+ {
+  "id": "p4_s_2",
+  "text": "Nepovedený. Ale „nejlepší“. Beru. Beru to dvanáctkrát.",
+  "type": "thought",
+  "speaker": "peta",
+  "mood": "smile"
+ },
+ {
+  "id": "p4_s_3",
+  "text": "Ozvi se. A ne za tři týdny. Do tří dnů. Jinak na tebe pošlu kachnu.",
+  "speaker": "maja",
+  "mood": "wink",
+  "moods": {
+   "peta": "laugh"
+  }
+ },
+ {
+  "id": "p4_s_end",
+  "text": "Rozloučí se na rohu u zastávky. Nepolíbí se, neobejmou – ale tentokrát oba vědí, že to je jen odložené. Ne zrušené.",
+  "moods": {
+   "maja": "smile",
+   "peta": "smile"
+  },
+  "next": "p5_spark"
+ },
+ {
+  "id": "p4_n_1",
+  "text": "Byl to hezký večer, Péťo. Opravdu. Měli bychom to někdy zopakovat.",
+  "speaker": "maja",
+  "mood": "smile",
+  "moods": {
+   "peta": "surprised"
+  }
+ },
+ {
+  "id": "p4_n_2",
+  "text": "„Měli bychom to zopakovat.“ To je dobré. To je velmi dobré. Nebo je to věta z manuálu zdvořilého odmítnutí? Ne. Já poznám odmítnutí. Tohle nebylo ono.",
+  "type": "thought",
+  "speaker": "peta",
+  "mood": "think"
+ },
+ {
+  "id": "p4_n_3",
+  "text": "Určitě. Třeba na šipky. Nebo na svíčkovou. Nebo… na svíčkovou se šipkami.",
+  "speaker": "peta",
+  "mood": "nervous",
+  "moods": {
+   "maja": "laugh"
+  }
+ },
+ {
+  "id": "p4_n_end",
+  "text": "Obejmou se. Tentokrát to vyjde napoprvé. Možná je to dobrý začátek. Možná první z mnoha.",
+  "moods": {
+   "maja": "smile",
+   "peta": "smile"
+  },
+  "next": "p5_friends"
+ }
+]

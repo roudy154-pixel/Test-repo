@@ -1,0 +1,137 @@
+[
+ {
+  "id": "p2_card",
+  "text": "Pátek, 17:42",
+  "type": "chapter",
+  "chapter": 2,
+  "bg": "room"
+ },
+ {
+  "id": "p2_a",
+  "text": "Pátek, 17:42. Šatník vypadá, jako by v něm vybuchla pračka. Na posteli leží čtyři trička, každé s jinou verzí mé osobnosti.",
+  "type": "thought",
+  "speaker": "peta",
+  "bg": "room",
+  "mood": "nervous",
+  "moods": {
+   "maja": "neutral"
+  }
+ },
+ {
+  "id": "p2_b",
+  "text": "Co si obléct na první rande, které oficiálně není rande? Je to přece „jen pivo“. Jenže pivo s člověkem, kvůli kterému jsem přepsal čtrnáct zpráv.",
+  "type": "thought",
+  "speaker": "peta",
+  "mood": "think"
+ },
+ {
+  "id": "p2_advice",
+  "text": "Radu bych ocenil. Od koho?",
+  "type": "thought",
+  "speaker": "peta",
+  "choices": [
+   {
+    "id": "a_kuba",
+    "label": "Zavolat Kubovi.",
+    "next": "p2_kuba",
+    "tag": "safe",
+    "xp": 5,
+    "chemistry": 0
+   },
+   {
+    "id": "a_mirror",
+    "label": "Poradit se se zrcadlem.",
+    "next": "p2_mirror",
+    "tag": "funny",
+    "xp": 3,
+    "chemistry": 0
+   },
+   {
+    "id": "a_google",
+    "label": "Zeptat se internetu: „co na první rande“.",
+    "next": "p2_google",
+    "tag": "funny",
+    "xp": 4,
+    "chemistry": 0
+   }
+  ]
+ },
+ {
+  "id": "p2_kuba",
+  "text": "„Vezmi si něco, v čem se cítíš jako ty. Jen ne ty sandály. Žádné. Slyšíš? Ty sandály ses mnou nikdy nebavil.“",
+  "speaker": "kuba",
+  "next": "p2_hint"
+ },
+ {
+  "id": "p2_mirror",
+  "text": "Zrcadlo mlčí. To je dobré znamení – kdyby se smálo, byl bych v háji.",
+  "type": "thought",
+  "speaker": "peta",
+  "next": "p2_hint"
+ },
+ {
+  "id": "p2_google",
+  "text": "První výsledek: „10 tipů, jak zapůsobit na prvním rande.“ Tip č. 1: Buďte sami sebou. Tip č. 2: Nebuďte sami sebou příliš. Internet, díky.",
+  "type": "thought",
+  "speaker": "peta",
+  "next": "p2_hint"
+ },
+ {
+  "id": "p2_hint",
+  "text": "Poznámka pro sebe: když outfit ladí stylem, dostanu víc XP. A některé kousky se odemknou, až nasbírám dost XP nebo dohraju příběh za druhou postavu.",
+  "type": "thought",
+  "speaker": "peta",
+  "mood": "think"
+ },
+ {
+  "id": "p2_wardrobe",
+  "text": "Vyber si, co si vezmeš. Uprav outfit a stiskni Save.",
+  "type": "wardrobe"
+ },
+ {
+  "id": "p2_react",
+  "text": "Stojím před zrcadlem. Vypadám jako člověk, který si na pivo dává ohled.",
+  "type": "thought",
+  "speaker": "peta",
+  "mood": "smile",
+  "variants": [
+   {
+    "if": {
+     "style": "elegant"
+    },
+    "text": "Elegantní. Skoro až příliš. Doufám, že hospoda U Zlaté kachny dress code nevyžaduje – ale kdyby ano, mám ho."
+   },
+   {
+    "if": {
+     "style": "sporty"
+    },
+    "text": "Sportovní a pohodový. Kdyby došlo na útěk, aspoň jsem v obuvi, ve které se dá běžet."
+   },
+   {
+    "if": {
+     "style": "cozy"
+    },
+    "text": "Útulný jako deka. Nikdo se mě nebude bát. Možná se mnou budou chtít jen sedět a mlčet – což je u prvního rande docela výhra."
+   },
+   {
+    "if": {
+     "style": "goofy"
+    },
+    "text": "Praštěný. Buď to Máju rozesměje, nebo odradí. Obojí je informace."
+   },
+   {
+    "if": {
+     "style": "edgy"
+    },
+    "text": "Drzý. Je to maska, ale doufám, že taková, která zapadne do světla hospodských lamp."
+   }
+  ]
+ },
+ {
+  "id": "p2_end",
+  "text": "Půl sedmé. Za chvíli vyrazit. Beru klíče, peněženku… a všechnu odvahu, kterou jsem našel po kapsách.",
+  "type": "thought",
+  "speaker": "peta",
+  "mood": "nervous"
+ }
+]

@@ -1,0 +1,761 @@
+{
+ "categories": [
+  {
+   "id": "head",
+   "label": "Pokrývky hlavy",
+   "icon": "Crown"
+  },
+  {
+   "id": "top",
+   "label": "Horní část",
+   "icon": "Shirt"
+  },
+  {
+   "id": "bottom",
+   "label": "Spodní část",
+   "icon": "Ruler"
+  },
+  {
+   "id": "shoes",
+   "label": "Boty",
+   "icon": "Footprints"
+  }
+ ],
+ "characters": {
+  "maja": {
+   "default": {
+    "head": "m_head_none",
+    "top": "m_top_hoodie",
+    "bottom": "m_bot_jeans",
+    "shoes": "m_shoe_sneakers"
+   },
+   "items": [
+    {
+     "id": "m_head_none",
+     "cat": "head",
+     "name": "Bez pokrývky",
+     "kind": "none",
+     "colors": {
+      "main": "#000",
+      "accent": "#000"
+     },
+     "tags": [],
+     "unlock": null
+    },
+    {
+     "id": "m_head_beanie",
+     "cat": "head",
+     "name": "Růžová čepice",
+     "kind": "beanie",
+     "colors": {
+      "main": "#ff7ab8",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "cozy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_head_cap",
+     "cat": "head",
+     "name": "Sportovní kšiltovka",
+     "kind": "cap",
+     "colors": {
+      "main": "#2f8bff",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "sporty"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_head_beret",
+     "cat": "head",
+     "name": "Béžový baret",
+     "kind": "beret",
+     "colors": {
+      "main": "#d9b38c",
+      "accent": "#a9784a"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_head_crown",
+     "cat": "head",
+     "name": "Zlatá korunka",
+     "kind": "crown",
+     "colors": {
+      "main": "#ffc857",
+      "accent": "#ff2d87"
+     },
+     "tags": [
+      "elegant",
+      "goofy"
+     ],
+     "unlock": {
+      "xp": 140
+     }
+    },
+    {
+     "id": "m_head_cat",
+     "cat": "head",
+     "name": "Kočičí uši",
+     "kind": "catears",
+     "colors": {
+      "main": "#22202c",
+      "accent": "#ff7ab8"
+     },
+     "tags": [
+      "goofy"
+     ],
+     "unlock": {
+      "completed": "other"
+     }
+    },
+    {
+     "id": "m_top_tee",
+     "cat": "top",
+     "name": "Tričko s hvězdou",
+     "kind": "tee",
+     "colors": {
+      "main": "#f4f4fb",
+      "accent": "#ff2d87"
+     },
+     "tags": [
+      "sporty"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_top_hoodie",
+     "cat": "top",
+     "name": "Mikina Neon",
+     "kind": "hoodie",
+     "colors": {
+      "main": "#7a4dff",
+      "accent": "#ff7ab8"
+     },
+     "tags": [
+      "cozy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_top_blouse",
+     "cat": "top",
+     "name": "Květovaná halenka",
+     "kind": "shirt",
+     "colors": {
+      "main": "#fde8ef",
+      "accent": "#ff2d87"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": null,
+     "pattern": "dots"
+    },
+    {
+     "id": "m_top_sweater",
+     "cat": "top",
+     "name": "Hřejivý svetr",
+     "kind": "sweater",
+     "colors": {
+      "main": "#c8845a",
+      "accent": "#f3d9b8"
+     },
+     "tags": [
+      "cozy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_top_jacket",
+     "cat": "top",
+     "name": "Kožená bunda",
+     "kind": "jacket",
+     "colors": {
+      "main": "#1b1b24",
+      "accent": "#ff2d87"
+     },
+     "tags": [
+      "edgy"
+     ],
+     "unlock": {
+      "xp": 50
+     }
+    },
+    {
+     "id": "m_top_blazer",
+     "cat": "top",
+     "name": "Zlaté sako",
+     "kind": "blazer",
+     "colors": {
+      "main": "#e8b94a",
+      "accent": "#fff7e0"
+     },
+     "tags": [
+      "elegant",
+      "goofy"
+     ],
+     "unlock": {
+      "completed": "other"
+     }
+    },
+    {
+     "id": "m_bot_jeans",
+     "cat": "bottom",
+     "name": "Modré džíny",
+     "kind": "jeans",
+     "colors": {
+      "main": "#3b6fd0",
+      "accent": "#2a52a0"
+     },
+     "tags": [
+      "sporty"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_bot_skirt",
+     "cat": "bottom",
+     "name": "Plisovaná sukně",
+     "kind": "skirt",
+     "colors": {
+      "main": "#2a2150",
+      "accent": "#ff7ab8"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_bot_shorts",
+     "cat": "bottom",
+     "name": "Džínové šortky",
+     "kind": "shorts",
+     "colors": {
+      "main": "#5c8fe0",
+      "accent": "#3b6fd0"
+     },
+     "tags": [
+      "sporty"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_bot_joggers",
+     "cat": "bottom",
+     "name": "Měkké tepláky",
+     "kind": "joggers",
+     "colors": {
+      "main": "#8b8b9c",
+      "accent": "#5d5d70"
+     },
+     "tags": [
+      "cozy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_bot_plaid",
+     "cat": "bottom",
+     "name": "Kostkovaná mini",
+     "kind": "miniskirt",
+     "colors": {
+      "main": "#b0183e",
+      "accent": "#1b1b24"
+     },
+     "tags": [
+      "edgy"
+     ],
+     "unlock": {
+      "xp": 80
+     },
+     "pattern": "plaid"
+    },
+    {
+     "id": "m_bot_glitter",
+     "cat": "bottom",
+     "name": "Třpytivá sukně",
+     "kind": "skirt",
+     "colors": {
+      "main": "#ffc857",
+      "accent": "#fff7e0"
+     },
+     "tags": [
+      "elegant",
+      "goofy"
+     ],
+     "unlock": {
+      "completed": "other"
+     },
+     "pattern": "dots"
+    },
+    {
+     "id": "m_shoe_sneakers",
+     "cat": "shoes",
+     "name": "Bílé tenisky",
+     "kind": "sneakers",
+     "colors": {
+      "main": "#f4f4fb",
+      "accent": "#ff2d87"
+     },
+     "tags": [
+      "sporty"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_shoe_boots",
+     "cat": "shoes",
+     "name": "Černé kotníčky",
+     "kind": "boots",
+     "colors": {
+      "main": "#22202c",
+      "accent": "#555"
+     },
+     "tags": [
+      "edgy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_shoe_flats",
+     "cat": "shoes",
+     "name": "Růžové baleríny",
+     "kind": "flats",
+     "colors": {
+      "main": "#ff7ab8",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_shoe_clogs",
+     "cat": "shoes",
+     "name": "Chlupaté pantofle",
+     "kind": "clogs",
+     "colors": {
+      "main": "#c8845a",
+      "accent": "#f3d9b8"
+     },
+     "tags": [
+      "cozy",
+      "goofy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "m_shoe_gold",
+     "cat": "shoes",
+     "name": "Zlaté tenisky",
+     "kind": "sneakers",
+     "colors": {
+      "main": "#ffc857",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": {
+      "xp": 110
+     }
+    },
+    {
+     "id": "m_shoe_duck",
+     "cat": "shoes",
+     "name": "Kachní gumáky",
+     "kind": "boots",
+     "colors": {
+      "main": "#ffd93b",
+      "accent": "#ff8a00"
+     },
+     "tags": [
+      "goofy"
+     ],
+     "unlock": {
+      "completed": "other"
+     }
+    }
+   ]
+  },
+  "peta": {
+   "default": {
+    "head": "p_head_none",
+    "top": "p_top_hoodie",
+    "bottom": "p_bot_jeans",
+    "shoes": "p_shoe_sneakers"
+   },
+   "items": [
+    {
+     "id": "p_head_none",
+     "cat": "head",
+     "name": "Bez pokrývky",
+     "kind": "none",
+     "colors": {
+      "main": "#000",
+      "accent": "#000"
+     },
+     "tags": [],
+     "unlock": null
+    },
+    {
+     "id": "p_head_cap",
+     "cat": "head",
+     "name": "Modrá kšiltovka",
+     "kind": "cap",
+     "colors": {
+      "main": "#2f8bff",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "sporty"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_head_beanie",
+     "cat": "head",
+     "name": "Šedá čepice",
+     "kind": "beanie",
+     "colors": {
+      "main": "#4a4a5c",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "cozy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_head_beret",
+     "cat": "head",
+     "name": "Malířský baret",
+     "kind": "beret",
+     "colors": {
+      "main": "#2a2150",
+      "accent": "#ff2d87"
+     },
+     "tags": [
+      "goofy",
+      "elegant"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_head_tophat",
+     "cat": "head",
+     "name": "Cylindr",
+     "kind": "tophat",
+     "colors": {
+      "main": "#15121f",
+      "accent": "#ffc857"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": {
+      "xp": 140
+     }
+    },
+    {
+     "id": "p_head_crown",
+     "cat": "head",
+     "name": "Pivní korunka",
+     "kind": "crown",
+     "colors": {
+      "main": "#ffc857",
+      "accent": "#2f8bff"
+     },
+     "tags": [
+      "goofy"
+     ],
+     "unlock": {
+      "completed": "other"
+     }
+    },
+    {
+     "id": "p_top_tee",
+     "cat": "top",
+     "name": "Modré tričko",
+     "kind": "tee",
+     "colors": {
+      "main": "#2f8bff",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "sporty",
+      "goofy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_top_hoodie",
+     "cat": "top",
+     "name": "Mikina Noc",
+     "kind": "hoodie",
+     "colors": {
+      "main": "#2a2150",
+      "accent": "#7cb8ff"
+     },
+     "tags": [
+      "cozy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_top_shirt",
+     "cat": "top",
+     "name": "Kostkovaná košile",
+     "kind": "shirt",
+     "colors": {
+      "main": "#e8eefc",
+      "accent": "#2f8bff"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": null,
+     "pattern": "plaid"
+    },
+    {
+     "id": "p_top_sweater",
+     "cat": "top",
+     "name": "Zimní svetr",
+     "kind": "sweater",
+     "colors": {
+      "main": "#3d5a80",
+      "accent": "#e0e8f5"
+     },
+     "tags": [
+      "cozy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_top_blazer",
+     "cat": "top",
+     "name": "Tmavé sako",
+     "kind": "blazer",
+     "colors": {
+      "main": "#1c1a2e",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": {
+      "xp": 50
+     }
+    },
+    {
+     "id": "p_top_bomber",
+     "cat": "top",
+     "name": "Zlatý bomber",
+     "kind": "jacket",
+     "colors": {
+      "main": "#e8b94a",
+      "accent": "#1b1b24"
+     },
+     "tags": [
+      "edgy",
+      "goofy"
+     ],
+     "unlock": {
+      "completed": "other"
+     }
+    },
+    {
+     "id": "p_bot_jeans",
+     "cat": "bottom",
+     "name": "Tmavé džíny",
+     "kind": "jeans",
+     "colors": {
+      "main": "#2b3f78",
+      "accent": "#1c2a54"
+     },
+     "tags": [
+      "sporty"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_bot_chinos",
+     "cat": "bottom",
+     "name": "Béžové chinos",
+     "kind": "trousers",
+     "colors": {
+      "main": "#c9b08a",
+      "accent": "#a58e69"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_bot_shorts",
+     "cat": "bottom",
+     "name": "Kraťasy",
+     "kind": "shorts",
+     "colors": {
+      "main": "#6b7a99",
+      "accent": "#4a5878"
+     },
+     "tags": [
+      "sporty"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_bot_joggers",
+     "cat": "bottom",
+     "name": "Šedé tepláky",
+     "kind": "joggers",
+     "colors": {
+      "main": "#7a7a8c",
+      "accent": "#55556a"
+     },
+     "tags": [
+      "cozy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_bot_plaid",
+     "cat": "bottom",
+     "name": "Kostkované kalhoty",
+     "kind": "trousers",
+     "colors": {
+      "main": "#38405f",
+      "accent": "#ff2d87"
+     },
+     "tags": [
+      "edgy"
+     ],
+     "unlock": {
+      "xp": 80
+     },
+     "pattern": "plaid"
+    },
+    {
+     "id": "p_bot_gold",
+     "cat": "bottom",
+     "name": "Zlaté kalhoty",
+     "kind": "trousers",
+     "colors": {
+      "main": "#e8b94a",
+      "accent": "#fff7e0"
+     },
+     "tags": [
+      "elegant",
+      "goofy"
+     ],
+     "unlock": {
+      "completed": "other"
+     },
+     "pattern": "stripes"
+    },
+    {
+     "id": "p_shoe_sneakers",
+     "cat": "shoes",
+     "name": "Bílé tenisky",
+     "kind": "sneakers",
+     "colors": {
+      "main": "#f4f4fb",
+      "accent": "#2f8bff"
+     },
+     "tags": [
+      "sporty"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_shoe_boots",
+     "cat": "shoes",
+     "name": "Hnědé boty",
+     "kind": "boots",
+     "colors": {
+      "main": "#6b4426",
+      "accent": "#3d2616"
+     },
+     "tags": [
+      "edgy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_shoe_loafers",
+     "cat": "shoes",
+     "name": "Černé mokasíny",
+     "kind": "loafers",
+     "colors": {
+      "main": "#1b1b24",
+      "accent": "#ffc857"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_shoe_hightop",
+     "cat": "shoes",
+     "name": "Kotníkové tenisky",
+     "kind": "hightop",
+     "colors": {
+      "main": "#ff2d87",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "sporty",
+      "edgy"
+     ],
+     "unlock": null
+    },
+    {
+     "id": "p_shoe_gold",
+     "cat": "shoes",
+     "name": "Zlaté kotníkovky",
+     "kind": "hightop",
+     "colors": {
+      "main": "#ffc857",
+      "accent": "#ffffff"
+     },
+     "tags": [
+      "elegant"
+     ],
+     "unlock": {
+      "xp": 110
+     }
+    },
+    {
+     "id": "p_shoe_socks",
+     "cat": "shoes",
+     "name": "Pantofle s ponožkami",
+     "kind": "clogs",
+     "colors": {
+      "main": "#fff",
+      "accent": "#2f8bff"
+     },
+     "tags": [
+      "goofy"
+     ],
+     "unlock": {
+      "completed": "other"
+     }
+    }
+   ]
+  }
+ }
+}

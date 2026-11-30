@@ -1,0 +1,23 @@
+[
+  { "id": "first_msg",   "medal": "silver", "icon": "MessageCircle", "name": "Odesláno!",            "desc": "Odešli první zprávu a domluvili schůzku.",             "rule": { "chapter": 2 } },
+  { "id": "brave",       "medal": "silver", "icon": "Flame",         "name": "Odvaha největší",       "desc": "Pozvali jste ho na pivo bez zbytečných okolků.",        "rule": { "story": true } },
+  { "id": "teasing",     "medal": "silver", "icon": "Smile",         "name": "Škádlivá dramaturgie",  "desc": "Odpověděli jste na první zprávu s lehkým šťouchnutím.", "rule": { "story": true } },
+  { "id": "waited",      "medal": "silver", "icon": "Clock",         "name": "Chladná hlava",         "desc": "Nechali jste odpověď chvilku uzrát.",                   "rule": { "story": true } },
+  { "id": "stylist",     "medal": "silver", "icon": "Shirt",         "name": "Stylista",              "desc": "Uložili jste svůj první outfit.",                       "rule": { "saveOutfit": true } },
+  { "id": "matching",    "medal": "silver", "icon": "Palette",       "name": "Sladěno do posledního knoflíku", "desc": "Všechny čtyři kousky outfitu ladí stylem.",    "rule": { "styleMatch": 4 } },
+  { "id": "premium",     "medal": "gold",   "icon": "Gem",           "name": "Módní ikona",           "desc": "Odemkli jste první prémiový kousek oblečení.",          "rule": { "premiumUnlocked": 1 } },
+  { "id": "wardrobe_all","medal": "gold",   "icon": "Crown",         "name": "Celá šatna",            "desc": "Odemkli jste všech osm prémiových kousků jedné postavy.", "rule": { "premiumUnlocked": 8 } },
+  { "id": "chapter3",    "medal": "silver", "icon": "Beer",          "name": "U Zlaté kachny",        "desc": "Dorazili jste do hospody.",                              "rule": { "chapter": 3 } },
+  { "id": "trapas",      "medal": "silver", "icon": "Annoyed",       "name": "Mistr trapasu",         "desc": "Proměnili jste malé faux pas v legendu večera.",         "rule": { "story": true } },
+  { "id": "duck",        "medal": "silver", "icon": "Bird",          "name": "Kachní spojenec",       "desc": "Svedli jste vinu na keramickou kachnu.",                 "rule": { "story": true } },
+  { "id": "singalong",   "medal": "silver", "icon": "Music",         "name": "Karaoke z devadesátek", "desc": "Přiznali jste, že znáte text.",                          "rule": { "story": true } },
+  { "id": "secret1",     "medal": "silver", "icon": "Sparkles",      "name": "Tajná odpověď",         "desc": "Našli jste první skrytou vtipnou odpověď.",              "rule": { "secrets": 1 } },
+  { "id": "secret4",     "medal": "gold",   "icon": "Wand2",         "name": "Sběratel vtipu",        "desc": "Našli jste čtyři skryté odpovědi.",                      "rule": { "secrets": 4 } },
+  { "id": "xp200",       "medal": "silver", "icon": "Star",          "name": "Zkušený romantik",      "desc": "Nasbírali jste 200 XP.",                                 "rule": { "xp": 200 } },
+  { "id": "xp600",       "medal": "gold",   "icon": "Trophy",        "name": "Legenda hospody",       "desc": "Nasbírali jste 600 XP.",                                 "rule": { "xp": 600 } },
+  { "id": "spark",       "medal": "silver", "icon": "Zap",           "name": "Jiskra",                "desc": "Dosáhli jste chemie aspoň 85 %.",                        "rule": { "maxChemistry": 85 } },
+  { "id": "done_maja",   "medal": "gold",   "icon": "Heart",         "name": "Mája: dohráno",         "desc": "Dohráli jste příběh z pohledu Máji.",                    "rule": { "completed": "maja" } },
+  { "id": "done_peta",   "medal": "gold",   "icon": "Heart",         "name": "Péťa: dohráno",         "desc": "Dohráli jste příběh z pohledu Péti.",                    "rule": { "completed": "peta" } },
+  { "id": "both",        "medal": "gold",   "icon": "Users",         "name": "Dvě strany jedné noci", "desc": "Zažili jste večer očima obou.",                          "rule": { "completedBoth": true } },
+  { "id": "last_first",  "medal": "gold",   "icon": "Infinity",      "name": "První a poslední",      "desc": "Dosáhli jste nejkrásnějšího konce.",                     "rule": { "ending": "forever" } }
+]

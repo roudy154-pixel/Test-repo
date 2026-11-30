@@ -1,0 +1,281 @@
+[
+ {
+  "id": "m1_card",
+  "text": "Čtvrtek, 21:47",
+  "type": "chapter",
+  "chapter": 1,
+  "bg": "phone",
+  "clock": "21:47"
+ },
+ {
+  "id": "m1_a",
+  "text": "Zrovna dodělávám zakázku – pět variant loga pro pekárnu, žádná se nelíbí ani mně. Telefon zavibruje.",
+  "type": "phone",
+  "speaker": "maja",
+  "mood": "think",
+  "messages": [
+   {
+    "from": "them",
+    "text": "Ahoj Májo, tady Péťa od Kuby. Dlužím ti knedlík. Spor o svíčkovou není dořešený."
+   }
+  ]
+ },
+ {
+  "id": "m1_b",
+  "text": "„Péťa (guláš).“ Tak jsem si ho uložila u Kuby v kuchyni, když mi půl hodiny vysvětloval, že guláš je králem české kuchyně. Srdce mi udělalo drobný přemet, který bych před soudem popřela.",
+  "type": "phone",
+  "speaker": "maja",
+  "mood": "surprised"
+ },
+ {
+  "id": "m1_c",
+  "text": "Tři týdny ticha a pak tohle. Je to roztomilé, nebo se bojí? Pravděpodobně obojí. Já taky.",
+  "type": "phone",
+  "speaker": "maja",
+  "mood": "blush",
+  "effects": {
+   "reveal": "app_deleted"
+  }
+ },
+ {
+  "id": "m1_react1",
+  "text": "Jak odpovím? A hlavně – jakým tónem?",
+  "type": "phone",
+  "speaker": "maja",
+  "choices": [
+   {
+    "id": "r_warm",
+    "label": "„Péťa! Už jsem myslela, že ti ten knedlík přebral mozek.“",
+    "next": "m1_his_invite",
+    "tag": "safe",
+    "xp": 8,
+    "chemistry": 4,
+    "flags": [
+     "warm"
+    ],
+    "thread": [
+     {
+      "from": "me",
+      "text": "Péťa! Už jsem myslela, že ti ten knedlík přebral mozek. 😄 Jaký knedlík? Houskový, doufám."
+     }
+    ]
+   },
+   {
+    "id": "r_tease",
+    "label": "„Tři týdny na vymyšlení téhle věty? Oceňuji dramaturgii.“",
+    "next": "m1_his_invite",
+    "tag": "funny",
+    "xp": 10,
+    "chemistry": 5,
+    "flags": [
+     "teased"
+    ],
+    "badge": "teasing",
+    "thread": [
+     {
+      "from": "me",
+      "text": "Tři týdny na vymyšlení téhle věty? Oceňuji dramaturgii. 👏"
+     }
+    ]
+   },
+   {
+    "id": "r_careful",
+    "label": "„Ahoj Péťo! Jasně, pamatuju. Co se děje?“",
+    "next": "m1_his_invite",
+    "tag": "safe",
+    "xp": 4,
+    "chemistry": 1,
+    "flags": [
+     "careful"
+    ],
+    "thread": [
+     {
+      "from": "me",
+      "text": "Ahoj Péťo! Jasně, pamatuju. Co se děje?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m1_his_invite",
+  "text": "Pozvánka na pivo. Žádné „někdy bychom mohli“, žádný ústupový plán. Chci jít. Chci utéct. Chci se podívat, jestli mám čisté tričko.",
+  "type": "phone",
+  "speaker": "maja",
+  "mood": "surprised",
+  "clock": "21:52",
+  "messages": [
+   {
+    "from": "them",
+    "text": "Dramaturgie byla pětkrát přepsaná. Ale hlavní postava to zvládla. 😅",
+    "if": {
+     "flag": "teased"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Knedlík je houskový. Tvrdím to s plnou zodpovědností. 😄",
+    "if": {
+     "flag": "warm"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Nic zlého! Teda… doufám. Chtěl jsem se zeptat…",
+    "if": {
+     "flag": "careful"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Co kdybychom to dořešili osobně? V pátek, U Zlaté kachny – na pivo? Nic velkého."
+   }
+  ]
+ },
+ {
+  "id": "m1_timing",
+  "text": "Odpovědět hned, nebo ho nechat chvilku čekat? Studie (které jsem si právě vymyslela) tvrdí, že ideální jsou tři minuty.",
+  "type": "phone",
+  "speaker": "maja",
+  "choices": [
+   {
+    "id": "t_now",
+    "label": "Odpovědět hned.",
+    "next": "m1_tone",
+    "tag": "bold",
+    "xp": 5,
+    "chemistry": 2
+   },
+   {
+    "id": "t_wait",
+    "label": "Chvíli počkat – tři minuty.",
+    "next": "m1_tone",
+    "tag": "safe",
+    "xp": 8,
+    "chemistry": 4,
+    "flags": [
+     "waited"
+    ],
+    "badge": "waited",
+    "thread": [
+     {
+      "from": "sys",
+      "text": "O tři minuty později…"
+     }
+    ]
+   },
+   {
+    "id": "t_morning",
+    "label": "Nechat to do rána.",
+    "next": "m1_tone",
+    "tag": "funny",
+    "xp": 3,
+    "chemistry": -4,
+    "flags": [
+     "late_reply"
+    ],
+    "thread": [
+     {
+      "from": "sys",
+      "text": "Druhý den ráno…"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m1_tone",
+  "text": "Čas je vybrán. Teď ještě tón. Mám být nadšená, vtipná, nebo záhadná?",
+  "type": "phone",
+  "speaker": "maja",
+  "choices": [
+   {
+    "id": "a_eager",
+    "label": "„Jo! Pátek mi sedí. V kolik?“",
+    "next": "m1_confirm",
+    "tag": "bold",
+    "xp": 6,
+    "chemistry": 4,
+    "thread": [
+     {
+      "from": "me",
+      "text": "Jo! Pátek mi sedí. V kolik? 🍺"
+     }
+    ]
+   },
+   {
+    "id": "a_play",
+    "label": "„Pivo? Nabídka přijata. Ale knedlík si dám taky.“",
+    "next": "m1_confirm",
+    "tag": "funny",
+    "xp": 10,
+    "chemistry": 5,
+    "thread": [
+     {
+      "from": "me",
+      "text": "Pivo? Nabídka přijata. Ale knedlík si dám taky. 😄"
+     }
+    ]
+   },
+   {
+    "id": "a_cool",
+    "label": "„Dobře. Pošli čas a místo, ať to nezapomenu.“",
+    "next": "m1_confirm",
+    "tag": "safe",
+    "xp": 5,
+    "chemistry": 2,
+    "thread": [
+     {
+      "from": "me",
+      "text": "Dobře. Pošli čas a místo, ať to nezapomenu."
+     }
+    ]
+   },
+   {
+    "id": "a_secret",
+    "label": "„Platí. Ale když zase řekneš, že guláš je lepší, odcházím.“",
+    "next": "m1_confirm",
+    "tag": "secret",
+    "xp": 20,
+    "chemistry": 6,
+    "thread": [
+     {
+      "from": "me",
+      "text": "Platí. Ale předem varuju: když zase řekneš, že guláš je lepší než svíčková, odcházím. Beze slova. Dramaticky."
+     }
+    ],
+    "requires": {
+     "flag": "teased"
+    }
+   }
+  ]
+ },
+ {
+  "id": "m1_confirm",
+  "text": "Pátek, sedm večer. A já pořád nevím, co si obleču. Ale odpověď existuje. Někde ve skříni.",
+  "type": "phone",
+  "speaker": "maja",
+  "mood": "smile",
+  "clock": "22:06",
+  "messages": [
+   {
+    "from": "them",
+    "text": "Uf, už jsem myslel, že jsem to pokazil. 😅 Pátek v 19:00 U Zlaté kachny?",
+    "if": {
+     "flag": "late_reply"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Skvělé! 😊 Takže pátek v 19:00 U Zlaté kachny?",
+    "if": {
+     "notFlag": "late_reply"
+    }
+   },
+   {
+    "from": "them",
+    "text": "Budu ten nervózní u okna. Poznáš mě podle toho, že budu vypadat klidně."
+   }
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "arrived_early": {
+  "title": "Kdo přišel dřív",
+  "maja": "Mája stála pět minut před dveřmi a dělala dechová cvičení z internetu. Nefungovala.",
+  "peta": "Péťa přišel o dvacet minut dřív a třikrát přesedl: okno, zeď, okno."
+ },
+ "greeting_panic": {
+  "title": "Objetí, nebo ruka?",
+  "maja": "Mája celou cestu tramvají nacvičovala podání ruky. Pak ji zradilo tělo.",
+  "peta": "Péťa nacvičoval objetí před zrcadlem. Pak si vzpomněl, že na druhé straně stojí skutečný člověk."
+ },
+ "duck_pact": {
+  "title": "Kachna v buřince",
+  "maja": "Keramická kachna byla první věc, které si Mája v hospodě všimla. Přísahá, že na ni mrkla.",
+  "peta": "Péťa vybral U Zlaté kachny, protože tam kachna je. Doufal, že to „zlomí led“. Zlomilo."
+ },
+ "fake_calm": {
+  "title": "Klid před bouří",
+  "maja": "Mája celý večer dělala, že je klidná. Pod stolem si mačkala koleno tak silně, že měla druhý den modřinu.",
+  "peta": "Péťa celý večer dělal, že je klidný. Pod stolem odpočítával vteřiny, než se přestane třást."
+ },
+ "jukebox": {
+  "title": "Písnička z devadesátek",
+  "maja": "Mája znala každé slovo. Hlavně ta, která by nikdy nahlas nepřiznala.",
+  "peta": "Péťa znal každé slovo. Doma to má na playlistu pojmenovaném „Pracovní“."
+ },
+ "app_deleted": {
+  "title": "Smazaná aplikace",
+  "maja": "Mája smazala všechny seznamovací aplikace den po Kubově oslavě. Prý „z principu“.",
+  "peta": "Péťa smazal aplikaci ve 21:12. O minutu později napsal první zprávu. Jedno s druhým souvisí."
+ },
+ "bill_plan": {
+  "title": "Účet",
+  "maja": "Mája měla v kabelce schovanou hotovost, kdyby se mělo platit napůl. A taky kdyby se mělo utéct.",
+  "peta": "Péťa měl v peněžence přesně tolik, aby mohl platit za oba. Na taxi už ani koruna."
+ },
+ "last_line": {
+  "title": "Poslední věta",
+  "maja": "Mája celou cestu domů potichu opakovala: „Poslední první rande.“ A usmívala se jako blázen.",
+  "peta": "Péťa si na lavičce uvědomil, že už nechce žádné další „první“. Chce konečně nějaké „druhé“."
+ }
+}

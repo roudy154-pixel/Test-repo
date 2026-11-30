@@ -1,0 +1,38 @@
+[
+ {
+  "id": "p5_forever",
+  "text": "Domů jde Péťa pěšky, i když noční tramvaj jezdí. V hlavě má kachnu, svíčkovou a větu, kterou řekla Mája nahlas.\n\nPoprvé v životě se nebojí, že se příliš těší. Tohle bylo první rande. A jak to vypadá, také poslední první rande, které kdy bude potřebovat.",
+  "type": "epilogue",
+  "ending": "forever",
+  "bg": "river",
+  "title": "První a poslední",
+  "caption": "První a poslední rande",
+  "effects": {
+   "ending": "forever"
+  }
+ },
+ {
+  "id": "p5_spark",
+  "text": "Péťa jde domů s pocitem, že vyhrál něco, co se nedá spočítat. Napíše dřív než za tři týdny. Možná hned dnes.\n\nKdyby váhal, vzpomene si na to, jak se Mája smála, když Karel donesl hadr. Tentokrát to bude snadné.",
+  "type": "epilogue",
+  "ending": "spark",
+  "bg": "street",
+  "title": "Jiskra",
+  "caption": "Nejlepší nepovedený večer",
+  "effects": {
+   "ending": "spark"
+  }
+ },
+ {
+  "id": "p5_friends",
+  "text": "Péťa jde domů pomalu, s rukama v kapsách a hlavou plnou vět, které měl říct. Nevadí. Je pátek a bude i další pátek.\n\nDnešní večer byl možná jen první kapitola, ale na rozdíl od jiných se čte dobře.",
+  "type": "epilogue",
+  "ending": "friends",
+  "bg": "street",
+  "title": "Dobrý začátek",
+  "caption": "Dobrý začátek",
+  "effects": {
+   "ending": "friends"
+  }
+ }
+]

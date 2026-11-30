@@ -1,0 +1,54 @@
+{
+  "storageKey": "peta-maja-love-story-v1",
+  "startChemistry": 8,
+  "chapters": {
+    "1": "První zpráva",
+    "2": "Příprava na rande",
+    "3": "Na pivu",
+    "4": "První a poslední rande",
+    "5": "Epilog"
+  },
+  "characters": {
+    "maja": {
+      "name": "Mája",
+      "other": "peta",
+      "accent": "#ff2d87",
+      "label": "Ona (Mája)",
+      "phoneContact": "Péťa (guláš)"
+    },
+    "peta": {
+      "name": "Péťa",
+      "other": "maja",
+      "accent": "#2f8bff",
+      "label": "On (Péťa)",
+      "phoneContact": "Mája (svíčková)"
+    }
+  },
+  "styleBonus": {
+    "base": 20,
+    "match2": 5,
+    "match3": 15,
+    "match4": 30
+  },
+  "endings": {
+    "forever": {
+      "name": "První a poslední",
+      "icon": "Heart"
+    },
+    "spark": {
+      "name": "Jiskra",
+      "icon": "Sparkles"
+    },
+    "friends": {
+      "name": "Dobrý začátek",
+      "icon": "Smile"
+    }
+  },
+  "styles": {
+    "elegant": "Elegantní",
+    "sporty": "Sportovní",
+    "cozy": "Útulný",
+    "goofy": "Praštěný",
+    "edgy": "Drzý"
+  }
+}

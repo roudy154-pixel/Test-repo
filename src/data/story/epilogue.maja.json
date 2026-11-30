@@ -1,0 +1,38 @@
+[
+ {
+  "id": "m5_forever",
+  "text": "Domů jde Mája pěšky, i když ví, že noční tramvaj jezdí. Telefon má v ruce, ale nepíše – ještě ne.\n\nZítra bude muset vymyslet, jak vypadá obyčejný pátek. A poprvé se na to těší. Tohle bylo první rande. A zároveň poslední první rande, které kdy bude potřebovat.",
+  "type": "epilogue",
+  "ending": "forever",
+  "bg": "river",
+  "title": "První a poslední",
+  "caption": "První a poslední rande",
+  "effects": {
+   "ending": "forever"
+  }
+ },
+ {
+  "id": "m5_spark",
+  "text": "Mája jde domů s pocitem, že vyhrála něco, co se nedá spočítat. Čeká na zprávu a předstírá, že nečeká.\n\nKdyby nepřišla, má kachnu. Ale ona přijde. Mája to ví.",
+  "type": "epilogue",
+  "ending": "spark",
+  "bg": "street",
+  "title": "Jiskra",
+  "caption": "Nejlepší nepovedený večer",
+  "effects": {
+   "ending": "spark"
+  }
+ },
+ {
+  "id": "m5_friends",
+  "text": "Mája jde domů s úsměvem, který ještě nemá jméno. Možná z toho bude kamarádství, možná víc.\n\nZatím je to dobrý začátek – a ty se nesmí uspěchat. Příště ho vyzve na šipky. A bude muset vyhrát.",
+  "type": "epilogue",
+  "ending": "friends",
+  "bg": "street",
+  "title": "Dobrý začátek",
+  "caption": "Dobrý začátek",
+  "effects": {
+   "ending": "friends"
+  }
+ }
+]
