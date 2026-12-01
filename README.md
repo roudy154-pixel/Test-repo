@@ -1,0 +1,88 @@
+# BEATFORGE — DJ Crowd Control
+
+A playable DJ-booth prototype in the style of Rekordbox, with extra visual effects and game mechanics.
+Pure HTML/CSS/JS + Web Audio: no build step, no dependencies, no audio files, works offline.
+
+## Run it
+
+Open `index.html` in a recent Chrome / Edge / Firefox (double-click is fine), wait ~7 s while five tracks are
+synthesised, then click **ENTER THE BOOTH**. Use `?lvl=4` in the URL to unlock every visual layer immediately.
+
+Or serve it: `python3 -m http.server` and visit <http://localhost:8000>.
+
+## Where this came from (and what it is not)
+
+The request was to "reverse engineer" Rekordbox. This is **not** derived from Rekordbox's binaries, assets or code —
+decompiling it would breach its licence and wasn't possible from the cloud session this was built in anyway.
+It is a clean-room implementation of the *publicly visible workflow*: two decks, rolling 3-band waveforms with a beat
+grid, full-track overviews, cue / hot cues, beat loops, tempo + phase sync, 3-band EQ, DJ filter, crossfader, FX
+sends, a sampler and a track library with BPM / key. Everything is original code.
+
+## DJ features
+
+| Area | What's there |
+| --- | --- |
+| Decks | Play / pause, CUE (set, return, hold-to-preview), 4 hot cues (pre-set to INTRO / BUILD / DROP / BREAK), beat loops 1-2-4-8, pitch fader (±8/16/24/50%), nudge, jog scrub, SYNC (tempo + phase) |
+| Waveforms | Rolling 3-band waveform (bass blue, mids orange, highs white) scaled to *real time* so matched decks line up, beat/bar grid, section labels, "DROP in 3.9 bars" countdown, overview with click-to-seek |
+| Mixer | Per-channel Hi / Mid / Low (full kill) EQ, bipolar filter, channel faders + level meters, crossfader |
+| FX | Beat-synced Echo, Reverb, wet knob, 4 synthesised sampler pads (airhorn, laser, siren, impact) |
+| Library | 5 procedurally synthesised tracks (124–132 BPM, intro / build / drop / break / build / drop) + **Open audio** / drag-and-drop of your own files with automatic BPM + beat-grid detection |
+
+## Visual effects
+
+Reactive background: spectrum bars, radial spectrum ring, hex tunnel, lasers, embers/sparkles — hue follows the
+crossfader and the crowd's energy (fire colours when it's hot). Beat-synced deck glow, pulsing jog LEDs and
+waveform backlight. Event effects: shockwaves, particle bursts, confetti, screen shake, flash, strobe, RGB-split
+glitch on a train wreck, floating rating popups. **SHOW** (`H`) fades the UI so the light show fills the screen.
+**SAFE** (on by default if your OS asks for reduced motion) tones down flashing and shaking.
+
+## Game: Crowd Control
+
+* **Judge** – every pad, loop, FX and sampler hit (and starting a deck) is timed against the beat you can hear:
+  PERFECT ≤40 ms, GREAT ≤80 ms, GOOD ≤140 ms, otherwise OFF BEAT.
+* **Combo & multiplier** – ×1 → ×8; a bar of PERFECT blending also adds to it.
+* **Blend meter** – with both decks audible it rates your beatmatch (perfect / good / drifting / **train wreck**).
+  Using **SYNC** counts as assist: ×0.5 score for 30 s, so beatmatching by ear pays.
+* **Crowd energy** – rises with skill; drains on clashes, dead air and 14 s+ of boredom. At 0 the crowd leaves
+  (Free Play mode removes the fail state). Fill it for **HYPE MODE** (×2 for 10 s).
+* **Drops** – land a track's DROP while the other deck is silent or its bass is killed for a *clean drop*; a
+  muddy drop costs energy.
+* **Quests** – three live at a time: beatmatch hold, bass swap, cue sniper, loop lord, filter sweep, FX fanatic,
+  hype man, clean drops, 6 s+ smooth transition, streak machine.
+* **Progression** – XP and levels (saved in `localStorage`); levels unlock lasers (2), hex tunnel (3), strobe + fire (4).
+  Achievements, best score and level persist.
+
+## Controls
+
+| | Deck A | Deck B |
+| --- | --- | --- |
+| Play / Cue / Sync | `Q` / `A` / `S` | `P` / `L` / `K` |
+| Hot cues | `1` `2` `3` `4` | `7` `8` `9` `0` |
+| 4-beat loop / exit | `Z` / `X` | `M` / `,` |
+| Nudge | `W` `E` | `I` `O` |
+
+`←` `→` crossfader · `F` echo · `G` reverb · `B` `N` `V` `C` sampler · `H` light show · `?` help.
+Mouse: drag knobs vertically (double-click resets), drag the jog to nudge (or scrub when paused), right-click or
+Shift-click a hot cue to clear it, scroll a waveform to zoom.
+
+## Code map
+
+```
+index.html         page shell
+css/style.css      theme + layout
+js/synth.js        procedural tracks (direct DSP into Float32Arrays — ~1 s per track)
+js/analysis.js     3-band peaks, BPM + first-beat detection
+js/engine.js       Web Audio decks, EQ, filter, crossfader, FX, sampler
+js/waveform.js     rolling + overview waveform renderers
+js/visuals.js      background + foreground effects
+js/game.js         judging, energy, quests, XP, achievements
+js/app.js          UI wiring and the frame loop
+```
+
+`window.__bf` exposes the engine, decks, game and visuals for poking around in the console.
+
+## Known limitations
+
+* Pitch changes speed *and* pitch (no key-lock).
+* Loop and hot-cue jumps are sample-accurate to the browser's scheduling, not to a hardware clock.
+* BPM detection assumes a steady tempo; generated tracks have exact grids.

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEATFORGE — DJ Crowd Control</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <div id="app">
+    <header id="top">
+      <div class="logo">BEAT<b>FORGE</b><small>CROWD CONTROL</small></div>
+
+      <div class="hud">
+        <div class="hud-cell"><small>SCORE</small><strong id="score">0</strong><em id="hiscore">BEST 0</em></div>
+        <div class="hud-cell combo"><small>COMBO</small><strong id="combo">0</strong><em id="mult">×1</em></div>
+        <div class="hud-cell energy">
+          <small>CROWD <span id="mood">WARMING UP</span></small>
+          <div class="bar"><i id="energyFill"></i></div>
+          <em id="blendState">—</em>
+        </div>
+        <div class="hud-cell level">
+          <small>LEVEL <b id="lvl">1</b></small>
+          <div class="bar thin"><i id="xpFill"></i></div>
+          <em id="xpText">0 / 400 XP</em>
+        </div>
+        <span id="badges"><span id="assist" class="badge" hidden>ASSIST ×0.5</span><span id="hypeBadge" class="badge hot" hidden>HYPE ×2</span></span>
+      </div>
+
+      <div class="settings">
+        <div class="chips" id="layerChips" role="group" aria-label="Visual layers"></div>
+        <button class="chip" id="btnShow" title="Fade the booth to see the light show (H)" aria-pressed="false">SHOW</button>
+        <button class="chip" id="btnSafe"title="Reduce flashing and shaking" aria-pressed="false">SAFE</button>
+        <button class="chip" id="btnFree" title="Free play: the crowd never leaves" aria-pressed="false">FREE PLAY</button>
+        <button class="chip" id="btnHelp" title="Controls (?)">?</button>
+      </div>
+    </header>
+
+    <section id="waves" aria-label="Waveforms">
+      <canvas id="rollA" class="roll"></canvas>
+      <canvas id="rollB" class="roll"></canvas>
+      <canvas id="ovA" class="over"></canvas>
+      <canvas id="ovB" class="over"></canvas>
+    </section>
+
+    <main id="decks">
+      <section class="deck" id="deck0" data-i="0"></section>
+      <section class="mixer" id="mixer" aria-label="Mixer"></section>
+      <section class="deck" id="deck1" data-i="1"></section>
+    </main>
+
+    <section id="lower">
+      <div class="panel library">
+        <div class="panel-h"><b>LIBRARY</b><span id="libStatus">Rendering tracks…</span>
+          <label class="chip file">＋ Open audio<input id="file" type="file" accept="audio/*" multiple hidden></label></div>
+        <div class="tbl-wrap"><table id="lib"><thead><tr><th>#</th><th>Title</th><th>Artist</th><th>BPM</th><th>Key</th><th>Time</th><th>Load</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel quests">
+        <div class="panel-h"><b>QUESTS</b><span id="achCount"></span></div>
+        <div id="questList"></div>
+        <div class="panel-h sub"><b>FEED</b></div>
+        <ul id="feed"></ul>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="fg" aria-hidden="true"></canvas>
+  <div id="toasts" aria-live="polite"></div>
+
+  <div id="startScreen" class="overlay">
+    <div class="card">
+      <h1>BEAT<b>FORGE</b></h1>
+      <p class="tag">A Rekordbox-style DJ booth — with a crowd to please.</p>
+      <ul class="rules">
+        <li><b>Beatmatch</b> two decks (pitch fader, nudge, or SYNC for half points).</li>
+        <li><b>Hit pads, loops, FX and samples ON THE BEAT</b> for PERFECT / GREAT ratings and combos.</li>
+        <li><b>Mix on phrases:</b> land DROPs while the other deck's bass is killed.</li>
+        <li>Keep <b>crowd energy</b> up — clashes, dead air and boredom drain it. Fill it for <b>HYPE MODE</b>.</li>
+        <li>Complete <b>quests</b>, level up, unlock lasers, tunnels and strobes.</li>
+      </ul>
+      <div class="loadbar"><i id="loadFill"></i></div>
+      <p id="loadText" class="small">Synthesising tracks… 0 / 5</p>
+      <button id="btnStart" class="big" disabled>▶ ENTER THE BOOTH</button>
+      <p class="small">Click to start audio. Press <kbd>?</kbd> any time for keyboard controls.</p>
+    </div>
+  </div>
+
+  <div id="helpScreen" class="overlay" hidden>
+    <div class="card wide">
+      <h2>Controls</h2>
+      <div class="keys">
+        <div><h3>Deck A</h3><p><kbd>Q</kbd> play/pause · <kbd>A</kbd> cue (hold = preview) · <kbd>S</kbd> sync · <kbd>1</kbd>–<kbd>4</kbd> hot cues · <kbd>Z</kbd> 4-beat loop · <kbd>X</kbd> exit loop · <kbd>W</kbd>/<kbd>E</kbd> nudge</p></div>
+        <div><h3>Deck B</h3><p><kbd>P</kbd> play/pause · <kbd>L</kbd> cue · <kbd>K</kbd> sync · <kbd>7</kbd>–<kbd>0</kbd> hot cues · <kbd>M</kbd> 4-beat loop · <kbd>,</kbd> exit loop · <kbd>I</kbd>/<kbd>O</kbd> nudge</p></div>
+        <div><h3>Mixer</h3><p><kbd>←</kbd>/<kbd>→</kbd> crossfader · <kbd>F</kbd> echo · <kbd>G</kbd> reverb · <kbd>B</kbd> airhorn · <kbd>N</kbd> laser · <kbd>V</kbd> siren · <kbd>C</kbd> impact · <kbd>H</kbd> light-show mode</p></div>
+        <div><h3>Mouse</h3><p>Drag knobs up/down (double-click resets) · drag the jog to nudge (or scrub when paused) · click the overview to seek · right-click or <kbd>Shift</kbd>-click a hot cue to clear it · scroll the waveform to zoom</p></div>
+      </div>
+      <button id="btnHelpClose" class="big small-btn">Got it</button>
+    </div>
+  </div>
+
+  <div id="overScreen" class="overlay" hidden>
+    <div class="card">
+      <h2>THE CROWD LEFT</h2>
+      <p class="tag">Energy hit zero. Set over.</p>
+      <div id="overStats" class="stats"></div>
+      <div class="row"><button id="btnRetry" class="big">↻ NEW SET</button><button id="btnKeep" class="big alt">Keep playing (free)</button></div>
+    </div>
+  </div>
+
+  <script src="js/synth.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/waveform.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
