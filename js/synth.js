@@ -41,6 +41,22 @@
       kick: [0, 4, 8, 12], closed: [0, 2, 4, 6, 8, 10, 12, 14], open: [6, 14], clap: [4, 12, 15],
       bass: [0, 3, 6, 8, 11, 14], bassLen: 0.7, arp: [0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 3, 2, 1, 3, 2],
     },
+    deep: { // deep house: laid-back, offbeat hats, rolling sub
+      kick: [0, 4, 8, 12], closed: [2, 6, 10, 14], open: [2, 10], clap: [4, 12],
+      bass: [2, 5, 10, 13], bassLen: 0.9, arp: [0, -1, -1, -1, 2, -1, -1, -1, 1, -1, -1, -1, 3, -1, -1, -1],
+    },
+    disco: { // nu-disco / funky house: octave-bouncing bass and a busy chord stab
+      kick: [0, 4, 8, 12], closed: [0, 2, 4, 6, 8, 10, 12, 14], open: [2, 6, 10, 14], clap: [4, 12],
+      bass: [0, 2, 3, 6, 8, 10, 11, 14], bassLen: 0.45, arp: [0, -1, 2, 2, -1, 1, -1, 3, 0, -1, 2, -1, 1, -1, 3, 2],
+    },
+    trap: { // half-time trap: 808 sub, snare on beat 3, rattling hats
+      kick: [0, 7, 10], closed: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], open: [14], clap: [8],
+      bass: [0, 10], bassLen: 2.2, arp: [0, -1, -1, 0, -1, -1, 2, -1, -1, 1, -1, -1, 3, -1, -1, -1],
+    },
+    dnb: { // drum & bass: broken two-step kick, snare on 2 and 4, rolling bass
+      kick: [0, 10], closed: [0, 2, 4, 6, 8, 10, 12, 14], open: [6, 14], clap: [4, 12],
+      bass: [0, 3, 6, 10, 11, 14], bassLen: 0.6, arp: [0, -1, -1, 2, -1, -1, 1, -1, 0, -1, -1, 2, -1, 3, -1, -1],
+    },
     trance: {
       kick: [0, 4, 8, 12], closed: [2, 6, 10, 14], open: [2, 6, 10, 14], clap: [4, 12],
       bass: [2, 3, 6, 7, 10, 11, 14, 15], bassLen: 0.6, arp: [0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0, 1, 2, 3],
@@ -53,7 +69,13 @@
     { id: 'chrome', title: 'Chrome Reactor', artist: 'Atom Echo', bpm: 128, root: 50, style: 'techno', seed: 37, prog: [[0, 'm'], [0, 'm'], [8, 'M'], [7, 'M']], color: '#ff3df2' },
     { id: 'solar', title: 'Solar Flare', artist: 'Helios Drive', bpm: 130, root: 55, style: 'trance', seed: 41, prog: [[0, 'm'], [8, 'M'], [10, 'M'], [7, 'm']], color: '#ffb703' },
     { id: 'hyper', title: 'Hyperdrive', artist: 'Kilo Nova', bpm: 132, root: 48, style: 'techno', seed: 59, prog: [[0, 'm'], [3, 'M'], [8, 'M'], [10, 'M']], color: '#3ddc84' },
+    { id: 'velvet', title: 'Velvet Hour', artist: 'Moon Motel', bpm: 120, root: 52, style: 'deep', seed: 71, prog: [[0, 'm'], [5, 'm'], [10, 'M'], [8, 'M']], color: '#4d8bff' },
+    { id: 'funk', title: 'Mirrorball Fever', artist: 'Disco Cartel', bpm: 122, root: 55, style: 'disco', seed: 83, prog: [[0, 'm'], [3, 'M'], [5, 'm'], [10, 'M']], color: '#ff8ad8' },
+    { id: 'trap', title: 'Blackout 808', artist: 'Lil Vortex', bpm: 140, root: 49, style: 'trap', seed: 97, prog: [[0, 'm'], [0, 'm'], [8, 'M'], [10, 'M']], color: '#ff4466' },
+    { id: 'jungle', title: 'Jungle Pulse', artist: 'Rude Signal', bpm: 172, root: 50, style: 'dnb', seed: 101, prog: [[0, 'm'], [8, 'M'], [3, 'M'], [10, 'M']], color: '#c6ff3d' },
+    { id: 'liquid', title: 'Liquid Ember', artist: 'Halo Break', bpm: 174, root: 57, style: 'dnb', seed: 113, prog: [[0, 'm'], [5, 'm'], [8, 'M'], [3, 'M']], color: '#ff9f43' },
   ];
+  const GENRE = { house: 'HOUSE', electro: 'ELECTRO', techno: 'TECHNO', trance: 'TRANCE', deep: 'DEEP HOUSE', disco: 'NU-DISCO', trap: 'TRAP', dnb: 'DRUM & BASS' };
 
   // ---- direct DSP (no Web Audio graph: ~100x faster than scheduling thousands of nodes) ----
   const tick = () => new Promise((r) => setTimeout(r, 0));
@@ -171,8 +193,8 @@
         const tones = [tri[0], tri[1], tri[2], tri[0] + 12];
         if (sec.kick && b >= (sec.kickFrom || 0)) {
           for (const s of style.kick) addBoth(t0 + s * step, kickS, 0.95);
-          for (let q = 0; q < 4; q++) { // sidechain duck, every beat
-            const i0 = Math.round((t0 + q * beat) * SR), n = Math.round(beat * 0.8 * SR);
+          for (const ks of style.kick) { // sidechain duck on every kick
+            const i0 = Math.round((t0 + ks * step) * SR), n = Math.round(beat * 0.8 * SR);
             for (let j = 0; j < n && i0 + j < N; j++) duck[i0 + j] = 0.3 + 0.7 * (j / n);
           }
         }
@@ -192,7 +214,7 @@
           for (let s = 0; s < 16; s++) {
             const ti = style.arp[s];
             if (ti < 0 || (sec.soft && s % 4 !== 0)) continue;
-            addTo(LEAD, t0 + s * step, leadNote(tones[ti] + 12, step * (sec.soft ? 3 : 1.8), sec.soft ? 0.12 : 0.17, spec.style === 'trance'), 1);
+            addTo(LEAD, t0 + s * step, leadNote(tones[ti] + 12, step * (sec.soft ? 3 : 1.8), sec.soft ? 0.12 : 0.17, spec.style === 'trance' || spec.style === 'dnb'), 1);
           }
         }
         if (sec.riser && b >= sec.bars - 2) { // snare roll into the drop
@@ -226,7 +248,7 @@
     const buffer = new AudioBuffer({ numberOfChannels: 2, length: N, sampleRate: SR });
     buffer.copyToChannel(L, 0); buffer.copyToChannel(R, 1);
     return {
-      id: spec.id, title: spec.title, artist: spec.artist, bpm, color: spec.color,
+      id: spec.id, title: spec.title, artist: spec.artist, bpm, color: spec.color, genre: GENRE[spec.style] || '',
       key: CAMELOT_MINOR[spec.root % 12] || '—', keyName: NOTE[spec.root % 12] + 'm',
       firstBeat: 0, duration: buffer.duration, buffer, sections, synthetic: true,
     };

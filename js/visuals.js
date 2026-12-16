@@ -9,8 +9,9 @@
   const UNLOCK = { bars: 1, rings: 1, lasers: 2, tunnel: 3, strobe: 4 };
 
   class Visuals {
-    constructor(bg, fg, appEl) {
-      this.bg = bg; this.fg = fg; this.app = appEl;
+    constructor(bg, fg, appEl, room, roomCv) {
+      this.bg = bg; this.fg = fg; this.app = appEl; this.room = room || null; this.roomCv = roomCv || null;
+      this.rx = roomCv ? roomCv.getContext('2d') : null; this.roomOn = true; this.rw = 0; this.rh = 0;
       this.bx = bg.getContext('2d'); this.fx = fg.getContext('2d');
       this.layers = { bars: true, rings: true, lasers: true, tunnel: true, strobe: true };
       this.safe = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,6 +25,14 @@
       this.w = window.innerWidth; this.h = window.innerHeight; this.dpr = dpr;
       for (const c of [this.bg, this.fg]) { c.width = Math.round(this.w * dpr); c.height = Math.round(this.h * dpr); }
       this.bx.setTransform(dpr, 0, 0, dpr, 0, 0); this.fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.resizeRoom();
+    }
+    resizeRoom() {
+      const c = this.roomCv; if (!c) return;
+      const w = c.clientWidth, h = c.clientHeight; if (!w || !h) return;
+      const d = Math.min(window.devicePixelRatio || 1, 1.25);
+      this.rw = Math.round(w * d); this.rh = Math.round(h * d);
+      if (c.width !== this.rw || c.height !== this.rh) { c.width = this.rw; c.height = this.rh; }
     }
     isOn(name) { return this.layers[name] && this.level >= UNLOCK[name]; }
 
@@ -48,7 +57,9 @@
       for (let i = 0; i < n && this.confettis.length < 500; i++)
         this.confettis.push({ x: Math.random() * this.w, y: -20 - Math.random() * 200, vx: (Math.random() - 0.5) * 120, vy: 120 + Math.random() * 220, rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 12, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, color: cols[i % cols.length], life: 4 });
     }
+    cheer(a) { if (this.room) this.room.cheer(a); }
     dropBlast() {
+      if (this.room) this.room.drop();
       this.flash(0.8, '#ffffff'); this.shake(14); this.confetti(90); this.dropFan = 1;
       this.shock(this.w / 2, this.h / 2, '#ff3d7a', Math.max(this.w, this.h) * 0.7);
       this.shock(this.w / 2, this.h / 2, '#19d3ff', Math.max(this.w, this.h) * 0.5);
@@ -60,7 +71,15 @@
       this.t += dt; this.rot += dt * (0.1 + s.intensity * 0.5);
       this.beatKick *= Math.exp(-dt * 7); this.barKick *= Math.exp(-dt * 4); this.dropFan *= Math.exp(-dt * 0.9);
       this.level = s.level;
+      const hueNow = lerp(190, 315, s.xf) + (s.hype ? 40 * Math.sin(this.t * 3) : 0);
+      this.rs = Object.assign({}, s, { kick: this.beatKick, hue: hueNow });
+      this.show = document.body.classList.contains('showtime');
+      if (this.room) this.room.update(dt, this.rs);
       this.drawBg(dt, s);
+      if (this.room && !this.show && this.rx && this.roomOn) { // the room panel
+        if (this.t - (this.rzT || 0) > 0.5) { this.rzT = this.t; this.resizeRoom(); }
+        if (this.rw) this.room.draw(this.rx, this.rw, this.rh, this.rs);
+      }
       this.drawFg(dt, s);
       // screen shake / glitch on the app container
       if (this.shakeA > 0.05) {
@@ -77,17 +96,22 @@
       const warm = s.energy > 70 ? (s.energy - 70) / 30 : 0;
       x.globalCompositeOperation = 'source-over';
       x.fillStyle = '#05050c'; x.fillRect(0, 0, w, h);
+      if (this.room && this.show) this.room.draw(x, w, h, this.rs); // SHOW mode: the whole screen is the room
       const pulse = clamp(s.bass * 0.7 + this.beatKick * 0.6, 0, 1.3);
-      const rg = x.createRadialGradient(w / 2, h * 0.55, 0, w / 2, h * 0.55, Math.max(w, h) * 0.7);
-      rg.addColorStop(0, `hsla(${hue},90%,${28 + 18 * pulse}%,${0.18 + 0.4 * s.intensity + 0.2 * pulse})`);
-      rg.addColorStop(1, 'rgba(0,0,0,0)');
-      x.fillStyle = rg; x.fillRect(0, 0, w, h);
+      if (!this.show) { // in SHOW mode the room itself is the picture; keep the abstract layers out of its way
+        const rg = x.createRadialGradient(w / 2, h * 0.55, 0, w / 2, h * 0.55, Math.max(w, h) * 0.7);
+        rg.addColorStop(0, `hsla(${hue},90%,${28 + 18 * pulse}%,${0.18 + 0.4 * s.intensity + 0.2 * pulse})`);
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = rg; x.fillRect(0, 0, w, h);
+      }
       x.globalCompositeOperation = 'lighter';
 
-      if (this.isOn('tunnel')) this.drawTunnel(x, w, h, hue, s);
+      if (!this.show) {
+        if (this.isOn('tunnel')) this.drawTunnel(x, w, h, hue, s);
+        if (this.isOn('rings')) this.drawRing(x, w, h, hue, s);
+        if (this.isOn('bars')) this.drawBars(x, w, h, hue, s, warm);
+      }
       if (this.isOn('lasers')) this.drawLasers(x, w, h, hue, s);
-      if (this.isOn('rings')) this.drawRing(x, w, h, hue, s);
-      if (this.isOn('bars')) this.drawBars(x, w, h, hue, s, warm);
 
       // embers + beat sparkles
       if (s.playing && this.particles.length < 700) {

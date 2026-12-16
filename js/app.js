@@ -9,7 +9,7 @@
   const fmt = (s) => { s = Math.max(0, s); return Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0'); };
 
   const tracks = [];
-  let eng, decks, game, vis, started = false;
+  let eng, decks, game, vis, room, started = false;
   const rolls = [], overs = [], dui = [];
   const mix = { knobs: [{}, {}], faders: [], prev: [{ low: 0.5 }, { low: 0.5 }] };
   const jogBend = [0, 0];
@@ -35,7 +35,9 @@
     eng = Engine.init();
     decks = eng.decks;
     eng.ctx.resume();
-    vis = new Visuals($('#bg'), $('#fg'), $('#app'));
+    room = new Room();
+    try { const sv = localStorage.getItem('beatforge.venue'); if (sv) room.setVenue(sv); } catch (e) { /* ignore */ }
+    vis = new Visuals($('#bg'), $('#fg'), $('#app'), room, $('#roomCv'));
     game = new Game({ eng, decks, fx: vis, ui: gameUI() });
     buildDeck(0); buildDeck(1); buildMixer();
     decks.forEach((d, i) => {
@@ -48,7 +50,7 @@
     buildLayerChips(); bindGlobal(); renderLibrary();
     $('#startScreen').hidden = true;
     last = performance.now(); requestAnimationFrame(frame);
-    window.__bf = { eng, decks, game, vis, tracks, actions, mix, midi: Midi, renderLibrary };
+    window.__bf = { eng, decks, game, vis, tracks, actions, mix, midi: Midi, renderLibrary, get room() { return room; } };
     Midi.init(midiApi()); // asks the browser for MIDI access (we're inside the Start click, so the prompt is allowed)
   }
 
@@ -270,7 +272,7 @@
       if (n === libSel) tr.classList.add('sel');
       if (decks && decks[0] && decks[0].track === t) tr.classList.add('onA');
       if (decks && decks[1] && decks[1].track === t) tr.classList.add('onB');
-      tr.innerHTML = `<td class="num">${n + 1}</td><td><b>${esc(t.title)}</b></td><td>${esc(t.artist)}</td><td class="num">${t.bpm.toFixed(1)}</td><td class="num">${t.key}</td><td class="num">${fmt(t.duration).replace(/\.\d$/, '')}</td><td><button class="ld a" data-d="0">→ A</button> <button class="ld b" data-d="1">→ B</button></td>`;
+      tr.innerHTML = `<td class="num">${n + 1}</td><td><b>${esc(t.title)}</b>${t.genre ? ` <small class="genre">${esc(t.genre)}</small>` : ''}</td><td>${esc(t.artist)}</td><td class="num">${t.bpm.toFixed(1)}</td><td class="num">${t.key}</td><td class="num">${fmt(t.duration).replace(/\.\d$/, '')}</td><td><button class="ld a" data-d="0">→ A</button> <button class="ld b" data-d="1">→ B</button></td>`;
       tr.addEventListener('dblclick', () => { const i = decks && !decks[0].playing && decks[0].track !== t ? 0 : 1; loadTrack(i, t); });
       $$('.ld', tr).forEach((b) => b.addEventListener('click', () => loadTrack(+b.dataset.d, t)));
       tb.appendChild(tr);
@@ -378,6 +380,10 @@
   function bindGlobal() {
     $('#btnSafe').setAttribute('aria-pressed', String(vis.safe));
     $('#btnSafe').addEventListener('click', (e) => { vis.safe = !vis.safe; e.currentTarget.setAttribute('aria-pressed', String(vis.safe)); });
+    const venueBtn = $('#btnVenue');
+    const cycleVenue = () => { const n = room.next(1); venueBtn.textContent = n + ' ▸'; try { localStorage.setItem('beatforge.venue', room.id); } catch (e) { /* ignore */ } vis.popup(n, '#ffffff', null, window.innerHeight * 0.3, 30); };
+    venueBtn.textContent = room.v.name + ' ▸'; venueBtn.addEventListener('click', cycleVenue);
+    $('#btnRoom').addEventListener('click', (e) => { vis.roomOn = !vis.roomOn; $('#room').hidden = !vis.roomOn; e.currentTarget.setAttribute('aria-pressed', String(vis.roomOn)); });
     const toggleShow = () => { const on = document.body.classList.toggle('showtime'); $('#btnShow').setAttribute('aria-pressed', String(on)); };
     $('#btnShow').addEventListener('click', toggleShow);
     $('#btnFree').addEventListener('click', (e) => { game.mode = game.mode === 'free' ? 'gig' : 'free'; e.currentTarget.setAttribute('aria-pressed', String(game.mode === 'free')); });
@@ -396,7 +402,7 @@
       f: () => actions.fx('echo', $('#fxEcho')), g: () => actions.fx('reverb', $('#fxRev')),
       b: () => actions.sfx('airhorn', $$('.sfx .btn')[0]), n: () => actions.sfx('laser', $$('.sfx .btn')[1]),
       v: () => actions.sfx('siren', $$('.sfx .btn')[2]), c: () => actions.sfx('impact', $$('.sfx .btn')[3]),
-      h: toggleShow,
+      h: toggleShow, t: cycleVenue,
     };
     ['1', '2', '3', '4'].forEach((key, k) => { map[key] = () => actions.pad(0, k, pad(0, k), false); });
     ['7', '8', '9', '0'].forEach((key, k) => { map[key] = () => actions.pad(1, k, pad(1, k), false); });
@@ -432,7 +438,7 @@
   }
 
   // ---------------------------------------------------------------- frame loop
-  let last = 0, lastBeat = -1;
+  let last = 0, lastBeat = -1, frameN = 0;
   const spec = { buf: null };
   function frame(now) {
     requestAnimationFrame(frame); // schedule first so one bad frame can never freeze the booth
@@ -477,7 +483,11 @@
     if (!spec.buf) spec.buf = new Uint8Array(eng.analyser.frequencyBinCount);
     eng.analyser.getByteFrequencyData(spec.buf);
     const avg = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += spec.buf[i]; return s / (b - a) / 255; };
+    let section = '';
+    if (master && master.track.sections) { const pp = master.getPos(), sec = master.track.sections.find((q) => pp >= q.start && pp < q.end); section = sec ? sec.name : ''; }
+    if (vis.room && !((frameN = (frameN + 1) % 15))) $('#crowdCount').textContent = '👥 ' + Math.round(40 + vis.room.crowd * vis.room.v.density * 1400);
     vis.frame(dt, {
+      section,
       spectrum: spec.buf, bass: avg(1, 6), mid: avg(6, 40), high: avg(40, 160),
       energy: game.energy, intensity: Math.max(0.12, (game.energy / 100) * (game.hype > 0 ? 1.25 : 1)),
       xf: eng.xf, level: game.level, playing: live.length > 0, hype: game.hype > 0,

@@ -198,7 +198,7 @@
         this.energy = clamp(this.energy + r.e, 0, 100);
         this.ui.popup && this.ui.popup(`${r.name} +${pts}`, r.color, px, py, r.name === 'PERFECT' ? 28 : 22);
         const sx = px ?? window.innerWidth / 2, sy = py ?? window.innerHeight / 2;
-        if (r.name === 'PERFECT') { this.fx.shock(sx, sy, r.color, 150); this.fx.burst(sx, sy, r.color, 26, 300); this.unlock('first'); this.fx.kick(1); }
+        if (r.name === 'PERFECT') { this.fx.cheer && this.fx.cheer(0.35); this.fx.shock(sx, sy, r.color, 150); this.fx.burst(sx, sy, r.color, 26, 300); this.unlock('first'); this.fx.kick(1); }
         else this.fx.burst(sx, sy, r.color, 10, 200);
         if (this.combo === 25) this.unlock('combo25');
         if (this.combo === 50) this.unlock('combo50');

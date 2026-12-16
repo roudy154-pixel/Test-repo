@@ -5,7 +5,7 @@ Pure HTML/CSS/JS + Web Audio: no build step, no dependencies, no audio files, wo
 
 ## Run it
 
-Open `index.html` in a recent Chrome / Edge / Firefox (double-click is fine), wait ~7 s while five tracks are
+Open `index.html` in a recent Chrome / Edge / Firefox (double-click is fine), wait ~8 s while ten tracks are
 synthesised, then click **ENTER THE BOOTH**. Use `?lvl=4` in the URL to unlock every visual layer immediately.
 
 Or serve it: `python3 -m http.server` and visit <http://localhost:8000>.
@@ -26,7 +26,14 @@ sends, a sampler and a track library with BPM / key. Everything is original code
 | Waveforms | Rolling 3-band waveform (bass blue, mids orange, highs white) scaled to *real time* so matched decks line up, beat/bar grid, section labels, "DROP in 3.9 bars" countdown, overview with click-to-seek |
 | Mixer | Per-channel Hi / Mid / Low (full kill) EQ, bipolar filter, channel faders + level meters, crossfader |
 | FX | Beat-synced Echo, Reverb, wet knob, 4 synthesised sampler pads (airhorn, laser, siren, impact) |
-| Library | 5 procedurally synthesised tracks (124–132 BPM, intro / build / drop / break / build / drop) + **Open audio** / drag-and-drop of your own files with automatic BPM + beat-grid detection |
+| Library | 10 procedurally synthesised tracks in 8 styles — house, electro, techno, trance, **deep house (120), nu-disco (122), trap (140), drum & bass (172/174)** — each with intro / build / drop / break / build / drop) + **Open audio** / drag-and-drop of your own files with automatic BPM + beat-grid detection |
+
+## The room (crowd + venues)
+
+A camera view from the back of the crowd towards the stage sits under the header (toggle with **ROOM**; **SHOW** / `H` makes it full screen).
+A few hundred silhouettes bounce on the beat, raise one or both hands as the crowd energy climbs, hold up glowing phones in the intro and breakdown,
+do a wave when you land a PERFECT streak and jump on a clean drop. The room fills up with your crowd energy (the 👥 counter) and empties when you lose them.
+Four venues — **Neon Club, Warehouse, Festival, Rooftop** — change the stage, lights and crowd density. Switch with the venue chip or `T`; the choice is remembered.
 
 ## Visual effects
 
@@ -93,6 +100,7 @@ js/synth.js        procedural tracks (direct DSP into Float32Arrays — ~1 s per
 js/analysis.js     3-band peaks, BPM + first-beat detection
 js/engine.js       Web Audio decks, EQ, filter, crossfader, FX, sampler
 js/waveform.js     rolling + overview waveform renderers
+js/room.js         the room: venues, DJ booth, beams and the animated crowd
 js/visuals.js      background + foreground effects
 js/game.js         judging, energy, quests, XP, achievements
 js/midi.js         Web MIDI: DDJ-FLX4 detection, mapping, LEDs, monitor + learn

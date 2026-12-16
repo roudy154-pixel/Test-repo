@@ -31,12 +31,18 @@
 
       <div class="settings">
         <div class="chips" id="layerChips" role="group" aria-label="Visual layers"></div>
+        <button class="chip" id="btnRoom" title="Show or hide the room view" aria-pressed="true">ROOM</button>
         <button class="chip" id="btnShow" title="Fade the booth to see the light show (H)" aria-pressed="false">SHOW</button>
         <button class="chip" id="btnSafe"title="Reduce flashing and shaking" aria-pressed="false">SAFE</button>
         <button class="chip" id="btnFree" title="Free play: the crowd never leaves" aria-pressed="false">FREE PLAY</button>
         <button class="chip" id="btnHelp" title="Controls (?)">?</button>
       </div>
     </header>
+
+    <section id="room" aria-label="The room">
+      <canvas id="roomCv" aria-hidden="true"></canvas>
+      <div class="room-ui"><button class="chip" id="btnVenue" title="Change venue (T)">NEON CLUB ▸</button><span id="crowdCount"></span></div>
+    </section>
 
     <section id="waves" aria-label="Waveforms">
       <canvas id="rollA" class="roll"></canvas>
@@ -81,7 +87,7 @@
         <li>Complete <b>quests</b>, level up, unlock lasers, tunnels and strobes.</li>
       </ul>
       <div class="loadbar"><i id="loadFill"></i></div>
-      <p id="loadText" class="small">Synthesising tracks… 0 / 5</p>
+      <p id="loadText" class="small">Synthesising tracks…</p>
       <button id="btnStart" class="big" disabled>▶ ENTER THE BOOTH</button>
       <p class="small">Click to start audio. Press <kbd>?</kbd> any time for keyboard controls.</p>
     </div>
@@ -93,7 +99,7 @@
       <div class="keys">
         <div><h3>Deck A</h3><p><kbd>Q</kbd> play/pause · <kbd>A</kbd> cue (hold = preview) · <kbd>S</kbd> sync · <kbd>1</kbd>–<kbd>4</kbd> hot cues · <kbd>Z</kbd> 4-beat loop · <kbd>X</kbd> exit loop · <kbd>W</kbd>/<kbd>E</kbd> nudge</p></div>
         <div><h3>Deck B</h3><p><kbd>P</kbd> play/pause · <kbd>L</kbd> cue · <kbd>K</kbd> sync · <kbd>7</kbd>–<kbd>0</kbd> hot cues · <kbd>M</kbd> 4-beat loop · <kbd>,</kbd> exit loop · <kbd>I</kbd>/<kbd>O</kbd> nudge</p></div>
-        <div><h3>Mixer</h3><p><kbd>←</kbd>/<kbd>→</kbd> crossfader · <kbd>F</kbd> echo · <kbd>G</kbd> reverb · <kbd>B</kbd> airhorn · <kbd>N</kbd> laser · <kbd>V</kbd> siren · <kbd>C</kbd> impact · <kbd>H</kbd> light-show mode</p></div>
+        <div><h3>Mixer</h3><p><kbd>←</kbd>/<kbd>→</kbd> crossfader · <kbd>F</kbd> echo · <kbd>G</kbd> reverb · <kbd>B</kbd> airhorn · <kbd>N</kbd> laser · <kbd>V</kbd> siren · <kbd>C</kbd> impact · <kbd>H</kbd> light-show mode · <kbd>T</kbd> change venue</p></div>
         <div><h3>Mouse</h3><p>Drag knobs up/down (double-click resets) · drag the jog to nudge (or scrub when paused) · click the overview to seek · right-click or <kbd>Shift</kbd>-click a hot cue to clear it · scroll the waveform to zoom</p></div>
       </div>
       <button id="btnHelpClose" class="big small-btn">Got it</button>
@@ -114,6 +120,7 @@
   <script src="js/engine.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/waveform.js"></script>
+  <script src="js/room.js"></script>
   <script src="js/visuals.js"></script>
   <script src="js/game.js"></script>
   <script src="js/midi.js"></script>
