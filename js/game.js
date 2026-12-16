@@ -84,9 +84,9 @@
     loadProg() {
       try { const j = JSON.parse(localStorage.getItem('beatforge.v1') || 'null'); if (j) Object.assign(this.prog, j); } catch (e) { /* storage unavailable */ }
       const m = /[?&]lvl=(\d+)/.exec(location.search); // test hook: unlock visuals
-      if (m) this.prog.level = clamp(+m[1], 1, MAX_LEVEL);
+      if (m) { this.prog.level = clamp(+m[1], 1, MAX_LEVEL); this.noSave = true; } // preview only: never written to storage
     }
-    save() { try { localStorage.setItem('beatforge.v1', JSON.stringify(this.prog)); } catch (e) { /* ignore */ } }
+    save() { if (this.noSave) return; try { localStorage.setItem('beatforge.v1', JSON.stringify(this.prog)); } catch (e) { /* ignore */ } }
 
     reset() {
       Object.assign(this, {
@@ -249,7 +249,8 @@
         const idx = d.track.sections.findIndex((s) => pos >= s.start && pos < s.end);
         if (d._sec !== undefined && idx !== d._sec && idx >= 0) {
           const s = d.track.sections[idx];
-          if (s.name === 'DROP' && Math.abs(pos - s.start) < 0.6) this.onDrop(d);
+          // only a natural run-in from the previous section counts, and at most once per 8 s per deck (no loop/hot-cue farming)
+          if (s.name === 'DROP' && idx === d._sec + 1 && Math.abs(pos - s.start) < 0.6 && this.clock - (d._dropAt === undefined ? -99 : d._dropAt) > 8) { d._dropAt = this.clock; this.onDrop(d); }
         }
         d._sec = idx;
       }

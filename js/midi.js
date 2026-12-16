@@ -63,6 +63,8 @@
     return map;
   }
 
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   const Midi = {
     api: null, access: null, input: null, output: null, map: defaultMap(),
     status: 'idle', note: '', name: '', opts: { leds: true, invertTempo: false },
@@ -70,7 +72,7 @@
 
     async init(api) {
       this.api = api;
-      try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s && s.map) { this.map = s.map; Object.assign(this.opts, s.opts || {}); } } catch (e) { /* ignore */ }
+      try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s) { this.map = defaultMap(); if (s.map && !s.v) { this.map = s.map; } else { for (const k of s.removed || []) delete this.map[k]; Object.assign(this.map, s.added || {}); } Object.assign(this.opts, s.opts || {}); } } catch (e) { /* ignore */ }
       this.buildUI();
       await this.connect();
     },
@@ -128,7 +130,8 @@
         const mk = 'cc:' + ch + ':' + (num - 0x20), mb = this.map[mk];
         if (mb && mb.hires) { this.lsbv[mk] = val; this.logMsg(d, kind, ch, num, val, mb, true); this.dispatchAbs(mb, (((this.msb[mk] || 0) << 7) | val) / 16383); return; }
       }
-      this.logMsg(d, kind, ch, num, val, b);
+      const fineOfMapped = kind === 'cc' && !b && num >= 0x20 && num < 0x40 && this.map['cc:' + ch + ':' + (num - 0x20)];
+      if (!fineOfMapped) this.logMsg(d, kind, ch, num, val, b); // hide the 14-bit fine byte of a mapped control
       if (this.learning) { if (kind !== 'noteoff') this.finishLearn(kind === 'cc' ? 'cc' : 'note', ch, num); return; }
       if (!b || !this.api) return;
       try {
@@ -212,7 +215,13 @@
     clearLeds() { if (!this.output) return; for (const k in this.led) if (this.led[k]) { const [, c, n] = k.split(':').map(Number); try { this.output.send([0x90 | c, n, 0]); } catch (e) { /* ignore */ } } this.led = {}; },
 
     // ---------------------------------------------------------------- learn / persistence
-    save() { try { localStorage.setItem(STORE, JSON.stringify({ map: this.map, opts: this.opts })); } catch (e) { /* ignore */ } },
+    save() {
+      // store only the user's overrides on top of the built-in defaults, so default-map fixes still reach everyone
+      const def = defaultMap(), added = {}, removed = [];
+      for (const k in this.map) if (JSON.stringify(this.map[k]) !== JSON.stringify(def[k])) added[k] = this.map[k];
+      for (const k in def) if (!this.map[k]) removed.push(k);
+      try { localStorage.setItem(STORE, JSON.stringify({ v: 2, added, removed, opts: this.opts })); } catch (e) { /* ignore */ }
+    },
     startLearn(id) { this.learning = id; this.renderPanel(); },
     finishLearn(kind, ch, num) {
       const a = ACT[this.learning], key = kind + ':' + ch + ':' + num;
@@ -228,7 +237,7 @@
     logMsg(d, kind, ch, num, val, b, lsb) {
       const label = b ? (ACT[[b.action, b.deck, b.arg].join(':')] || { label: b.action }).label + (lsb ? ' (fine)' : '') : '— unmapped';
       const text = `${Array.from(d).map(HEX).join(' ')}   ${kind === 'cc' ? 'CC' : 'NOTE'} ch${ch + 1} 0x${HEX(num)} = ${val}   ${b ? '→ ' : ''}${label}`;
-      this.logLines.unshift(text); if (this.logLines.length > 14) this.logLines.pop();
+      this.logLines.unshift(text); if (this.logLines.length > 24) this.logLines.pop();
       if (this.panelOpen) this.renderLog();
     },
     buildUI() {
@@ -280,7 +289,7 @@
       q('#midiState').className = this.status;
       q('#midiNote').textContent = this.note;
       const ins = this.inputs || [];
-      q('#midiIn').innerHTML = ins.length ? ins.map((i) => `<option value="${i.id}" ${this.input && i.id === this.input.id ? 'selected' : ''}>${i.name}</option>`).join('') : '<option>(none)</option>';
+      q('#midiIn').innerHTML = ins.length ? ins.map((i) => `<option value="${esc(i.id)}" ${this.input && i.id === this.input.id ? 'selected' : ''}>${esc(i.name)}</option>`).join('') : '<option>(none)</option>';
       q('#midiLed').checked = !!this.opts.leds; q('#midiInv').checked = !!this.opts.invertTempo;
       q('#learnBtn').textContent = this.learning ? 'Cancel' : 'Learn';
       q('#learnNote').textContent = this.learning ? 'Now press the button / move the control on your controller…' : '';
@@ -296,7 +305,7 @@
       if (!this.api || !this.api.eng.ctx.setSinkId || !navigator.mediaDevices) { ov.querySelector('#audioRow').hidden = true; return; }
       try {
         const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audiooutput');
-        sel.innerHTML = '<option value="">System default</option>' + devs.filter((d) => d.deviceId !== 'default').map((d, i) => `<option value="${d.deviceId}">${d.label || 'Output ' + (i + 1)}</option>`).join('');
+        sel.innerHTML = '<option value="">System default</option>' + devs.filter((d) => d.deviceId !== 'default').map((d, i) => `<option value="${esc(d.deviceId)}">${esc(d.label || 'Output ' + (i + 1))}</option>`).join('');
         const flx = devs.find((d) => /DDJ|FLX4/i.test(d.label));
         note.textContent = flx ? `Found "${flx.label}" — select it to play through the controller's outputs.` : 'Pick the DDJ-FLX4 to send master out through the controller (names appear once audio permission is granted).';
       } catch (e) { note.textContent = ''; }

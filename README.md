@@ -101,6 +101,13 @@ js/app.js          UI wiring and the frame loop
 
 `window.__bf` exposes the engine, decks, game and visuals for poking around in the console.
 
+## Tests
+
+```bash
+npm install && npx playwright install chromium   # once
+npm test                                          # game-logic + mock DDJ-FLX4 checks
+```
+
 ## Known limitations
 
 * Pitch changes speed *and* pitch (no key-lock).

@@ -48,7 +48,7 @@
     buildLayerChips(); bindGlobal(); renderLibrary();
     $('#startScreen').hidden = true;
     last = performance.now(); requestAnimationFrame(frame);
-    window.__bf = { eng, decks, game, vis, tracks, actions, mix, midi: Midi };
+    window.__bf = { eng, decks, game, vis, tracks, actions, mix, midi: Midi, renderLibrary };
     Midi.init(midiApi()); // asks the browser for MIDI access (we're inside the Start click, so the prompt is allowed)
   }
 
@@ -66,7 +66,8 @@
     cueUp(i) { decks[i].cueUp(); },
     sync(i) {
       const other = decks[1 - i];
-      if (decks[i].track && other.track && decks[i].sync(other)) game.syncPressed();
+      const both = decks[i].playing && other.playing;
+      if (decks[i].track && other.track && decks[i].sync(other) && both) game.syncPressed();
     },
     pad(i, k, el, clear) {
       const d = decks[i]; if (!d.track) return;
@@ -259,6 +260,7 @@
   }
 
   // ---------------------------------------------------------------- library
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let libSel = 0;
   function renderLibrary() {
     const tb = $('#lib tbody'); if (!tb) return;
@@ -268,7 +270,7 @@
       if (n === libSel) tr.classList.add('sel');
       if (decks && decks[0] && decks[0].track === t) tr.classList.add('onA');
       if (decks && decks[1] && decks[1].track === t) tr.classList.add('onB');
-      tr.innerHTML = `<td class="num">${n + 1}</td><td><b>${t.title}</b></td><td>${t.artist}</td><td class="num">${t.bpm.toFixed(1)}</td><td class="num">${t.key}</td><td class="num">${fmt(t.duration).replace(/\.\d$/, '')}</td><td><button class="ld a" data-d="0">→ A</button> <button class="ld b" data-d="1">→ B</button></td>`;
+      tr.innerHTML = `<td class="num">${n + 1}</td><td><b>${esc(t.title)}</b></td><td>${esc(t.artist)}</td><td class="num">${t.bpm.toFixed(1)}</td><td class="num">${t.key}</td><td class="num">${fmt(t.duration).replace(/\.\d$/, '')}</td><td><button class="ld a" data-d="0">→ A</button> <button class="ld b" data-d="1">→ B</button></td>`;
       tr.addEventListener('dblclick', () => { const i = decks && !decks[0].playing && decks[0].track !== t ? 0 : 1; loadTrack(i, t); });
       $$('.ld', tr).forEach((b) => b.addEventListener('click', () => loadTrack(+b.dataset.d, t)));
       tb.appendChild(tr);
@@ -422,7 +424,11 @@
       if (k === 'l' && keysDown.l) actions.cueUp(1);
       delete keysDown[k];
     });
-    window.addEventListener('blur', () => { actions.cueUp(0); actions.cueUp(1); });
+    window.addEventListener('blur', () => {
+      actions.cueUp(0); actions.cueUp(1);
+      for (const i of [0, 1]) { jogBend[i] = 0; if (decks[i]) decks[i].setBend(0); }
+      for (const k in keysDown) delete keysDown[k];
+    });
   }
 
   // ---------------------------------------------------------------- frame loop
