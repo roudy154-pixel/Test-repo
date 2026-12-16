@@ -48,7 +48,8 @@
     buildLayerChips(); bindGlobal(); renderLibrary();
     $('#startScreen').hidden = true;
     last = performance.now(); requestAnimationFrame(frame);
-    window.__bf = { eng, decks, game, vis, tracks, actions, mix };
+    window.__bf = { eng, decks, game, vis, tracks, actions, mix, midi: Midi };
+    Midi.init(midiApi()); // asks the browser for MIDI access (we're inside the Start click, so the prompt is allowed)
   }
 
   // ---------------------------------------------------------------- actions (mouse + keyboard share these)
@@ -238,7 +239,7 @@
       vertical: false, value: 0.5, def: 0.5, label: 'Crossfader',
       onInput: (v) => { eng.setCrossfader(v); game.event({ type: 'xfade', value: v }); },
     });
-    new UI.Knob($('#fxWet'), { value: 0.6, def: 0.6, label: 'WET', onInput: (v) => eng.setFxWet(v) });
+    mix.fxWet = new UI.Knob($('#fxWet'), { value: 0.6, def: 0.6, label: 'WET', onInput: (v) => eng.setFxWet(v) });
     $('#fxEcho').addEventListener('pointerdown', (e) => { e.preventDefault(); actions.fx('echo', e.currentTarget); });
     $('#fxRev').addEventListener('pointerdown', (e) => { e.preventDefault(); actions.fx('reverb', e.currentTarget); });
     $$('.sfx .btn', root).forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); actions.sfx(b.dataset.k, b); }));
@@ -258,11 +259,13 @@
   }
 
   // ---------------------------------------------------------------- library
+  let libSel = 0;
   function renderLibrary() {
     const tb = $('#lib tbody'); if (!tb) return;
     tb.innerHTML = '';
     tracks.forEach((t, n) => {
       const tr = document.createElement('tr');
+      if (n === libSel) tr.classList.add('sel');
       if (decks && decks[0] && decks[0].track === t) tr.classList.add('onA');
       if (decks && decks[1] && decks[1].track === t) tr.classList.add('onB');
       tr.innerHTML = `<td class="num">${n + 1}</td><td><b>${t.title}</b></td><td>${t.artist}</td><td class="num">${t.bpm.toFixed(1)}</td><td class="num">${t.key}</td><td class="num">${fmt(t.duration).replace(/\.\d$/, '')}</td><td><button class="ld a" data-d="0">→ A</button> <button class="ld b" data-d="1">→ B</button></td>`;
@@ -271,6 +274,26 @@
       tb.appendChild(tr);
     });
     $('#libStatus').textContent = tracks.length ? `${tracks.length} tracks` : 'Rendering tracks…';
+  }
+  function browse(delta) {
+    if (!tracks.length || !delta) return;
+    libSel = clamp(libSel + Math.sign(delta), 0, tracks.length - 1);
+    renderLibrary();
+    const row = $('#lib tbody tr.sel'); if (row) row.scrollIntoView({ block: 'nearest' });
+  }
+  // Everything the MIDI layer needs from the app, in one place.
+  function midiApi() {
+    const sfxIdx = { airhorn: 0, laser: 1, siren: 2, impact: 3 };
+    return {
+      eng, decks, game, actions, feed: (m, c) => game.ui.feed(m, c),
+      el: {
+        play: (i) => dui[i].play, cue: (i) => dui[i].cue, pad: (i, k) => dui[i].pads[k],
+        loop: (i) => dui[i].loops[2], fx: (n) => $(n === 'echo' ? '#fxEcho' : '#fxRev'), sfx: (k) => $$('.sfx .btn')[sfxIdx[k]],
+      },
+      knob: (i, band) => mix.knobs[i][band], chfader: (i) => mix.faders[i], xfader: () => mixerFaderXf, fxWet: () => mix.fxWet,
+      bend: (i, d) => { jogBend[i] = clamp(jogBend[i] + d, -0.2, 0.2); },
+      browse, loadSelected: (i) => { if (tracks[libSel]) loadTrack(i, tracks[libSel]); },
+    };
   }
   function loadTrack(i, t) {
     if (!started) return;
@@ -382,7 +405,7 @@
       const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       if (k === '?' || (k === '/' && e.shiftKey)) { $('#helpScreen').hidden = !$('#helpScreen').hidden; return; }
       if (k === 'Escape') { $('#helpScreen').hidden = true; return; }
-      if (!$('#helpScreen').hidden || !$('#overScreen').hidden) return;
+      if (document.querySelector('.overlay:not([hidden])')) return;
       if (k === 'ArrowLeft' || k === 'ArrowRight') {
         if (document.activeElement && /slider/.test(document.activeElement.getAttribute('role') || '')) return;
         e.preventDefault(); actions.xfade(clamp(eng.xf + (k === 'ArrowLeft' ? -0.04 : 0.04), 0, 1)); return;
@@ -443,6 +466,7 @@
     }
 
     renderHud();
+    Midi.update(); // controller LEDs
 
     if (!spec.buf) spec.buf = new Uint8Array(eng.analyser.frequencyBinCount);
     eng.analyser.getByteFrequencyData(spec.buf);

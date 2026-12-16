@@ -65,6 +65,25 @@ glitch on a train wreck, floating rating popups. **SHOW** (`H`) fades the UI so 
 Mouse: drag knobs vertically (double-click resets), drag the jog to nudge (or scrub when paused), right-click or
 Shift-click a hot cue to clear it, scroll a waveform to zoom.
 
+## Pioneer DJ DDJ-FLX4 (and other DDJ controllers)
+
+Plug the controller in over USB **before** loading the page, use **Chrome or Edge** (Firefox/Safari don't offer
+Web MIDI the same way), and click *Allow* when the browser asks for MIDI access. The header chip turns into
+**🎛 DDJ-FLX4** when it's recognised. Click it to open the controller panel.
+
+Default mapping (per deck unless noted): Play, Cue (hold = preview), Sync, jog touch / platter (scrub when stopped
+and touched, bend while playing) / side ring (bend), tempo fader (14-bit, centre detent), Hi/Mid/Low EQ, filter,
+channel fader, crossfader, 4-beat loop button, performance pads (**Hot Cue** mode = hot cues A–D, lower row =
+sampler; **Beat Loop** mode = loops ¼ … 32 beats; **Sampler** mode = sampler; **Shift + hot cue pad** = clear),
+browse knob + Load buttons (pick a track, send it to a deck), Beat FX on/off + level. LEDs follow play, cue, sync
+and hot-cue pads. The panel's **Audio output** list lets you send the master out through the controller's USB audio.
+
+**Honest caveat:** the default table is written from the DDJ-400 / FLX4 MIDI layout and was only tested against a
+simulated controller, not real hardware. If anything is off, open the panel: the **live monitor** shows every raw
+message and what it resolved to, **MIDI learn** re-binds any action to whatever you touch next (saved in
+`localStorage`), and **Invert tempo faders** fixes the common "slider feels backwards" case.
+Faders jump to the hardware position when first touched (no soft-takeover).
+
 ## Code map
 
 ```
@@ -76,6 +95,7 @@ js/engine.js       Web Audio decks, EQ, filter, crossfader, FX, sampler
 js/waveform.js     rolling + overview waveform renderers
 js/visuals.js      background + foreground effects
 js/game.js         judging, energy, quests, XP, achievements
+js/midi.js         Web MIDI: DDJ-FLX4 detection, mapping, LEDs, monitor + learn
 js/app.js          UI wiring and the frame loop
 ```
 

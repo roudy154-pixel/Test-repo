@@ -193,6 +193,13 @@ canvas.meter { width: 14px; height: 104px; background: #000; border-radius: 3px;
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
 .stats div { background: rgba(255, 255, 255, .05); border-radius: 8px; padding: 8px; } .stats b { display: block; font: 800 20px var(--mono); } .stats small { color: var(--dim); font-size: 10px; letter-spacing: .1em; }
 
+/* MIDI controller panel */
+#lib tr.sel td { background: rgba(255, 255, 255, .08); }
+.midi select { background: #14172a; color: var(--txt); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; max-width: 280px; }
+.midi .row { margin: 6px 0; gap: 12px; }
+.midilog { background: #05060e; border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 4px 0; min-height: 160px; font: 11px/1.5 var(--mono); color: var(--dim); white-space: pre; overflow: auto; }
+#midiState { font-size: 12px; margin-left: 8px; } #midiState.connected { color: var(--good); } #midiState.denied, #midiState.unsupported { color: var(--bad); } #midiState.none { color: var(--warn); }
+
 /* SHOW mode (H): fade the booth so the light show fills the screen; hover or focus to bring a panel back */
 #waves, .deck, .mixer, .panel { transition: opacity .35s; }
 body.showtime #waves, body.showtime .deck, body.showtime .mixer, body.showtime .panel { opacity: .1; }
