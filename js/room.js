@@ -16,6 +16,10 @@
     warehouse: { name: 'WAREHOUSE', hue: 140, sky: ['#07090c', '#10161b', '#1b2228'], haze: 0.8, density: 0.92, beams: 5, rows: 7, floor: '#06080a' },
     festival: { name: 'FESTIVAL', hue: -20, sky: ['#02030a', '#070a24', '#1a1450'], haze: 0.35, density: 1.25, beams: 12, rows: 8, floor: '#04040b' },
     rooftop: { name: 'ROOFTOP', hue: 60, sky: ['#1b1048', '#7a2a6e', '#ff9a5a'], haze: 0.25, density: 0.62, beams: 3, rows: 5, floor: '#0c0a14' },
+    beach: { name: 'BEACH SUNSET', glow: 0.3, hue: 150, sky: ['#241552', '#d4507c', '#ffc27a'], haze: 0.2, density: 0.7, beams: 2, rows: 6, floor: '#1a120f' },
+    forest: { name: 'FOREST RAVE', hue: -125, sky: ['#02060a', '#07161c', '#0e3030'], haze: 0.9, density: 0.85, beams: 5, rows: 6, floor: '#040806' },
+    arena: { name: 'ARENA', hue: -40, sky: ['#05060c', '#0b1022', '#18264a'], haze: 0.45, density: 1.45, beams: 14, rows: 9, floor: '#05070e' },
+    space: { name: 'ORBITAL', hue: 70, sky: ['#000004', '#0a0630', '#26126e'], haze: 0.3, density: 0.9, beams: 7, rows: 7, floor: '#05050f' },
   };
   const ORDER = Object.keys(VENUES);
 
@@ -25,6 +29,9 @@
       this.people = []; this.key = ''; this.crowd = 0.15; // 0..1 how full the room is
       this.cheerA = 0; this.jumpA = 0; this.waveT = -1; this.pyro = 0; this.kick = 0; this.hue = 200; this.lastW = 0;
       this.stars = Array.from({ length: 90 }, (_, i) => { const r = rng(i * 7 + 3); return { x: r(), y: r() * 0.45, s: 0.5 + r() * 1.3, p: r() * TAU }; });
+      this.pines = (() => { const r = rng(5), a = []; for (let i = 0; i < 46; i++) a.push({ x: r() * 1.1 - 0.05, h: 0.25 + r() * 0.45, w: 0.03 + r() * 0.03, far: i % 2 }); return a; })();
+      this.flies = Array.from({ length: 60 }, (_, i) => { const r = rng(i * 13 + 1); return { x: r(), y: 0.25 + r() * 0.7, p: r() * TAU, sp: 0.3 + r() }; });
+      this.seats = (() => { const r = rng(21), a = []; for (let i = 0; i < 520; i++) a.push({ x: r(), y: r(), on: r() }); return a; })();
       this.skyline = (() => { const r = rng(99), a = []; let x = 0; while (x < 1.05) { const w = 0.02 + r() * 0.045; a.push({ x, w, h: 0.05 + r() * 0.17, win: r() }); x += w; } return a; })();
     }
     setVenue(id) { if (!VENUES[id]) return; this.id = id; this.v = VENUES[id]; this.key = ''; }
@@ -71,7 +78,7 @@
       // stage floor + DJ
       x.fillStyle = v.floor; x.fillRect(0, hz, w, h - hz);
       const bass = s.bass || 0, glow = x.createRadialGradient(w / 2, hz, 0, w / 2, hz, w * 0.5);
-      glow.addColorStop(0, `hsla(${this.hue + v.hue},90%,60%,${0.25 + 0.5 * bass + 0.3 * this.kick})`); glow.addColorStop(1, 'rgba(0,0,0,0)');
+      glow.addColorStop(0, `hsla(${this.hue + v.hue},90%,60%,${(0.25 + 0.5 * bass + 0.3 * this.kick) * (v.glow || 1)})`); glow.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = glow; x.fillRect(0, 0, w, h);
       this.drawDJ(x, w, hz, u);
       this.drawBeams(x, w, h, hz, u, s);
@@ -142,6 +149,80 @@
         x.fillStyle = `rgba(255,${200 + 30 * Math.sin(this.t * 3 + i) | 0},120,.9)`; x.beginPath(); x.arc(bx, by, 1.6 * u, 0, TAU); x.fill();
       }
       x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(w * 0.34, hz * 0.42, w * 0.32, 3 * u); // canopy over the booth
+    }
+
+    back_beach(x, w, h, hz, u, s) { // setting sun on the sea, palms, tiki torches
+      const sea = hz * 0.72, sx = w * 0.5, sun = x.createRadialGradient(sx, sea, 0, sx, sea, hz * 0.55);
+      sun.addColorStop(0, 'rgba(255,240,190,.95)'); sun.addColorStop(0.18, 'rgba(255,170,90,.55)'); sun.addColorStop(1, 'rgba(255,90,120,0)');
+      x.fillStyle = sun; x.fillRect(0, 0, w, hz);
+      x.fillStyle = '#ffe9b0'; x.beginPath(); x.arc(sx, sea, 11 * u, Math.PI, TAU); x.fill();
+      const sg = x.createLinearGradient(0, sea, 0, hz); sg.addColorStop(0, '#6a2a5e'); sg.addColorStop(1, '#1d1236'); x.fillStyle = sg; x.fillRect(0, sea, w, hz - sea);
+      for (let i = 0; i < 14; i++) { // glitter path on the water
+        const gy = sea + ((i + 1) / 15) * (hz - sea), gw = (6 + i * 2.2) * u * (0.6 + 0.4 * Math.sin(this.t * 2 + i * 2));
+        x.fillStyle = `rgba(255,214,150,${0.55 - i * 0.03})`; x.fillRect(sx - gw / 2, gy, gw, 0.9 * u);
+      }
+      for (const side of [-1, 1]) { // palm trees
+        const px = sx + side * w * 0.38, top = hz * 0.22; x.strokeStyle = '#0c0614'; x.lineCap = 'round';
+        x.lineWidth = 2.4 * u; x.beginPath(); x.moveTo(px, hz); x.quadraticCurveTo(px + side * 8 * u, hz * 0.6, px - side * 3 * u, top); x.stroke();
+        x.lineWidth = 1.2 * u;
+        for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + (k - 3) * 0.55 + Math.sin(this.t * 1.2 + k) * 0.05; x.beginPath(); x.moveTo(px - side * 3 * u, top); x.quadraticCurveTo(px - side * 3 * u + Math.cos(a) * 12 * u, top + Math.sin(a) * 9 * u, px - side * 3 * u + Math.cos(a) * 21 * u, top + Math.sin(a) * 9 * u + 11 * u); x.stroke(); }
+      }
+      for (const tx of [0.2, 0.8]) { // tiki torches
+        x.fillStyle = '#120a0a'; x.fillRect(w * tx - 0.7 * u, hz * 0.62, 1.4 * u, hz * 0.38);
+        const fl = 1 + 0.25 * Math.sin(this.t * 11 + tx * 9); x.fillStyle = 'rgba(255,170,60,.95)'; x.beginPath(); x.ellipse(w * tx, hz * 0.6, 1.6 * u, 3.2 * u * fl, 0, 0, TAU); x.fill();
+      }
+    }
+    back_forest(x, w, h, hz, u, s) { // moon, layered pines, fireflies, hanging lanterns
+      x.fillStyle = 'rgba(210,240,230,.8)'; x.beginPath(); x.arc(w * 0.18, hz * 0.22, 7 * u, 0, TAU); x.fill();
+      for (const layer of [1, 0]) for (const p of this.pines) {
+        if (p.far !== layer) continue;
+        const bx = p.x * w, bw = p.w * w * (layer ? 0.8 : 1.3), bh = p.h * hz * (layer ? 0.8 : 1.15);
+        x.fillStyle = layer ? '#07151a' : '#020807'; x.beginPath(); x.moveTo(bx - bw, hz); x.lineTo(bx, hz - bh); x.lineTo(bx + bw, hz); x.fill();
+        x.beginPath(); x.moveTo(bx - bw * 0.75, hz - bh * 0.35); x.lineTo(bx, hz - bh * 1.02); x.lineTo(bx + bw * 0.75, hz - bh * 0.35); x.fill();
+      }
+      x.globalCompositeOperation = 'lighter';
+      for (const f of this.flies) { // fireflies
+        const fx = (f.x + Math.sin(this.t * 0.25 * f.sp + f.p) * 0.03) * w, fy = f.y * hz + Math.sin(this.t * 0.6 * f.sp + f.p) * 3 * u, a = 0.25 + 0.75 * Math.max(0, Math.sin(this.t * 1.6 * f.sp + f.p * 3));
+        x.fillStyle = `rgba(190,255,120,${a * 0.9})`; x.fillRect(fx, fy, 1.5 * u, 1.5 * u);
+        const gr = x.createRadialGradient(fx, fy, 0, fx, fy, 5 * u); gr.addColorStop(0, `rgba(160,255,90,${a * 0.28})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(fx - 5 * u, fy - 5 * u, 10 * u, 10 * u);
+      }
+      for (let i = 0; i < 9; i++) { // lanterns on a wire
+        const t = i / 8, lx = w * (0.1 + 0.8 * t), ly = hz * (0.3 + 0.12 * Math.sin(t * Math.PI)), pul = 0.6 + 0.4 * Math.sin(this.t * 2 + i * 1.7);
+        const gr = x.createRadialGradient(lx, ly, 0, lx, ly, 8 * u); gr.addColorStop(0, `hsla(${(this.hue + i * 30) % 360},100%,70%,${0.7 * pul})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = gr; x.fillRect(lx - 8 * u, ly - 8 * u, 16 * u, 16 * u);
+      }
+      x.globalCompositeOperation = 'source-over';
+    }
+    back_arena(x, w, h, hz, u, s) { // stands full of phone lights, a huge cube screen, spot towers
+      for (let tier = 0; tier < 3; tier++) { // seating tiers
+        const ty = hz * (0.2 + tier * 0.22), th = hz * 0.17;
+        x.fillStyle = `rgba(8,10,20,${0.9 - tier * 0.1})`; x.fillRect(0, ty, w, th);
+        x.fillStyle = 'rgba(255,255,255,.04)'; x.fillRect(0, ty, w, 0.9 * u);
+      }
+      x.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < this.seats.length; i++) {
+        const q = this.seats[i], tier = Math.floor(q.y * 3), ty = hz * (0.2 + tier * 0.22), fl = Math.max(0, Math.sin(this.t * (1 + q.on) + q.on * 40));
+        if (q.on < 0.35) continue; x.fillStyle = `rgba(${q.on > 0.8 ? '255,220,150' : '170,205,255'},${0.18 + 0.6 * fl})`; x.fillRect(q.x * w, ty + ((q.y * 3) % 1) * hz * 0.16, 1.4 * u, 1.4 * u);
+      }
+      x.globalCompositeOperation = 'source-over';
+      const cw = w * 0.2, cx = w / 2 - cw / 2, cy = hz * 0.12, N = 20, bw = cw / N; // the cube screen
+      x.fillStyle = '#04040a'; x.fillRect(cx - 2 * u, cy - 2 * u, cw + 4 * u, hz * 0.4 + 4 * u);
+      for (let i = 0; i < N; i++) { const vv = (s.spectrum[1 + Math.floor(Math.pow(i / N, 1.5) * 90)] || 0) / 255, bh = Math.pow(vv, 1.2) * hz * 0.38; x.fillStyle = `hsl(${(this.hue + i * 6) % 360},95%,${48 + vv * 20}%)`; x.fillRect(cx + i * bw + 1, cy + hz * 0.4 - bh, bw - 2, bh); }
+      x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(cx, cy, cw, hz * 0.05);
+      this.stack(x, w * 0.2, hz, u, 1.3); this.stack(x, w * 0.8, hz, u, 1.3); this.truss(x, w, hz * 0.06, u);
+    }
+    back_space(x, w, h, hz, u, s) { // orbital deck: stars, a ringed planet, nebula, window frames
+      const nb = x.createRadialGradient(w * 0.72, hz * 0.35, 0, w * 0.72, hz * 0.35, w * 0.35); nb.addColorStop(0, 'rgba(255,60,200,.22)'); nb.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = nb; x.fillRect(0, 0, w, hz);
+      for (const st of this.stars) { x.globalAlpha = 0.3 + 0.7 * Math.sin(this.t * 1.5 + st.p) ** 2; x.fillStyle = '#fff'; x.fillRect(st.x * w, st.y * hz * 1.6, st.s * u * 0.8, st.s * u * 0.8); }
+      x.globalAlpha = 1;
+      const px = w * 0.24, py = hz * 0.42, pr = 16 * u, pg = x.createRadialGradient(px - pr * 0.4, py - pr * 0.4, pr * 0.1, px, py, pr);
+      pg.addColorStop(0, '#ffcf8a'); pg.addColorStop(0.6, '#c2586a'); pg.addColorStop(1, '#2a1048'); x.fillStyle = pg; x.beginPath(); x.arc(px, py, pr, 0, TAU); x.fill();
+      x.strokeStyle = 'rgba(255,220,180,.55)'; x.lineWidth = 1.6 * u; x.beginPath(); x.ellipse(px, py, pr * 1.9, pr * 0.42, -0.35, Math.PI * 1.02, Math.PI * 1.98); x.stroke();
+      const sh = (this.t * 0.35) % 6; if (sh < 1) { x.strokeStyle = `rgba(255,255,255,${1 - sh})`; x.lineWidth = u; x.beginPath(); x.moveTo(w * (0.9 - sh * 0.4), hz * (0.1 + sh * 0.3)); x.lineTo(w * (0.9 - sh * 0.4) + 14 * u, hz * (0.1 + sh * 0.3) - 5 * u); x.stroke(); } // shooting star
+      x.fillStyle = '#05050f'; // window frame: pillars and a curved ceiling beam
+      for (const fx of [0.04, 0.3, 0.7, 0.96]) x.fillRect(w * fx - 2.5 * u, 0, 5 * u, hz);
+      x.fillRect(0, 0, w, hz * 0.05);
+      x.strokeStyle = `hsla(${this.hue + 70},95%,65%,${0.35 + 0.4 * this.kick})`; x.lineWidth = 0.9 * u; x.beginPath(); x.moveTo(0, hz * 0.05); x.lineTo(w, hz * 0.05); x.stroke();
     }
 
     truss(x, w, y, u) {

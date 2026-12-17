@@ -51,13 +51,13 @@ const URL = 'file://' + path.resolve(__dirname, '../index.html');
   // room: venues cycle, the crowd follows the energy, and every venue draws without errors
   const room = await ev(async () => {
     const { room, game, decks } = __bf; const out = {};
-    out.venues = []; for (let i = 0; i < 4; i++) { out.venues.push(room.next(1)); await new Promise((r) => setTimeout(r, 300)); }
+    out.venues = []; for (let i = 0; i < Room.ORDER.length; i++) { out.venues.push(room.next(1)); await new Promise((r) => setTimeout(r, 300)); }
     decks[0].play(); game.energy = 5; await new Promise((r) => setTimeout(r, 4000)); out.low = room.crowd;
     game.energy = 95; await new Promise((r) => setTimeout(r, 4000)); out.high = room.crowd;
     out.people = room.people.length; out.genres = [...new Set(__bf.tracks.map((t) => t.genre))].length;
     return out;
   });
-  ok('4 venues cycle back to the start', room.venues.length === 4 && new Set(room.venues).size === 4, room.venues);
+  ok('8 venues cycle through and back to the start', room.venues.length === 8 && new Set(room.venues).size === 8 && room.venues[7] === 'NEON CLUB', room.venues);
   ok('crowd grows with crowd energy', room.high > room.low + 0.2 && room.people > 100, { low: +room.low.toFixed(2), high: +room.high.toFixed(2), people: room.people });
   ok('library has 8 genres', room.genres >= 8, room.genres);
 

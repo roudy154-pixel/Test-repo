@@ -33,7 +33,7 @@ sends, a sampler and a track library with BPM / key. Everything is original code
 A camera view from the back of the crowd towards the stage sits under the header (toggle with **ROOM**; **SHOW** / `H` makes it full screen).
 A few hundred silhouettes bounce on the beat, raise one or both hands as the crowd energy climbs, hold up glowing phones in the intro and breakdown,
 do a wave when you land a PERFECT streak and jump on a clean drop. The room fills up with your crowd energy (the 👥 counter) and empties when you lose them.
-Four venues — **Neon Club, Warehouse, Festival, Rooftop** — change the stage, lights and crowd density. Switch with the venue chip or `T`; the choice is remembered.
+Eight venues — **Neon Club, Warehouse, Festival, Rooftop, Beach Sunset, Forest Rave, Arena, Orbital** — change the stage, lights and crowd density. Switch with the venue chip or `T`; the choice is remembered.
 
 ## Visual effects
 
